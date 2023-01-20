@@ -1,4 +1,3 @@
-# Colors
 All the colors available are exported from our Design System and transformed for you to use from [DIPS.Mobile.DesignTokens](https://github.com/DIPSAS/DIPS.Mobile.DesignTokens) repository. The colors are available for you to use in both .NET Standard, Xamarin Android and Xamarin iOS projects.
 
 > By default, all the components from this component library will have the default color from our design system, but if you need to override them there should be a way for you to do that for each component.
