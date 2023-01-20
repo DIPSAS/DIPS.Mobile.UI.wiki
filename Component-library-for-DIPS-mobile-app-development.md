@@ -15,7 +15,7 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 ### Init
 Initialise the `DUI` library to make sure custom renderes/effects/behviors is not removed by the linker:
 ```csharp
- protected override void OnCreate(Bundle savedInstanceState)
+protected override void OnCreate(Bundle savedInstanceState)
 {
     ...
     DIPS.Mobile.UI.Droid.DUI.Init(); //Initialize DIPS.Mobile.UI
