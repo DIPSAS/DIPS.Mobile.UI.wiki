@@ -20,9 +20,11 @@ protected override void OnCreate(Bundle savedInstanceState)
 ## Init
 Initialise the `DUI` library to make sure custom renderes/effects/behviors is not removed by the linker:
 ```csharp
-static void Main(string[] args)
+public override bool FinishedLaunching(UIApplication app, NSDictionary options)
 {
     ...
     DIPS.Mobile.UI.iOS.DUI.Init(); //Initialize DIPS.Mobile.UI
+    ...
+    return base.FinishedLaunching(app, options);
 }
 ```
