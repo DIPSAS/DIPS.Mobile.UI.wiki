@@ -13,7 +13,8 @@ Initialise the `DUI` library to make sure custom renderes/effects/behviors is no
 protected override void OnCreate(Bundle savedInstanceState)
 {
     ...
-    DIPS.Mobile.UI.Droid.DUI.Init(); //Initialize DIPS.Mobile.UI
+    DIPS.Mobile.UI.Droid.DUI.Init(this); //Initialize DIPS.Mobile.UI, has to be called before OnCreate
+    base.OnCreate(savedInstanceState);
 }
 ```
 # iOS project 
