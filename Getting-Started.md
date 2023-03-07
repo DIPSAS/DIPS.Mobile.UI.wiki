@@ -7,6 +7,8 @@ public class MainActivity : global::Xamarin.Forms.Platform.Android.FormsAppCompa
 {
 ...
 ```
+> This style will apply splash screen, colors of the application and styling of the components of the library used in the application.
+
 ## Init
 Initialise the `DUI` library to make sure custom renderes/effects/behviors is not removed by the linker:
 ```csharp
