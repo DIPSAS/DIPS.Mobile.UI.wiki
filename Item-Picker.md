@@ -1,4 +1,4 @@
-An item picker should be used by you to let people pick an item from a list of items. The item picker is an in-line button with a title that people use to start picking from the items. When an item is picked, the item will be displayed as a part of the in-line button. 
+An item picker should be used by you to let people pick an item from a list of items. The item picker is an in-line button with a title that people tap to start picking from the items. When an item is picked, the item will be displayed as a part of the in-line button. 
 
 
 # Usage
