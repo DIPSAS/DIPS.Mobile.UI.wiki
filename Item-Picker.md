@@ -12,7 +12,7 @@ In the following example, the item picker is populated by a list of `Person` nam
                  ItemDisplayProperty="DisplayName"/>
 ```
 
-# UX considerations
+# UX Considerations
 You should select a propper `Mode` for the item picker depending on the size of each item and the length of the items to pick from. `ContextMenu` mode is preferred if the number of items are short and the length of each item to display is short, otherwise `BottomSheet` is preferred. 
 
 # Properties
