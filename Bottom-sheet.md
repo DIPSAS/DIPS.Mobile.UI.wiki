@@ -1,4 +1,3 @@
-# Description
 Bottom sheet is a component designed for you to display content anchored to the bottom of your page for people to use.
 
 # Inspiration
