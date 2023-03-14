@@ -30,5 +30,8 @@ Or by XAML:
             Command="{dui:OpenBottomSheetCommand {x:Type sheets: MyBottomSheet}}" />
 ```
 
+# UX Considerations
+The bottom sheet will by default be sized to half the screen and for people to drag the bottom sheet down to close it or up to expand it. Use [ShouldFitToContent](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/034cb92c7ad339accc7b775309876be266cc83d9/src/library/DIPS.Mobile.UI/Components/BottomSheets/BottomSheet.Properties.cs#L41) to force the bottom sheet size to the size of the content of the bottom sheet.
+
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/BottomSheets/BottomSheet.Properties.cs) to further customise and use it.
