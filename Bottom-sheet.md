@@ -7,7 +7,7 @@ Bottom sheet is a component designed for you to display content anchored to the 
 
 # Usage
 
-Create your bottom sheet by creating a XAML class that derives from `BottomSheet`.
+Create your bottom sheet by creating a XAML class that derives from `dui:BottomSheet`.
 ```xml
 <dui:BottomSheet xmlns="http://xamarin.com/schemas/2014/forms"
                  xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
