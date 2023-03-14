@@ -19,7 +19,7 @@ Colors.GetColor(ColorName.<designsystem-color-name>)
 To use the colors in a Android xml file:
 ```xml
 <TextView
-        android:background="@color/color_primary_light_primary_100"
+        android:background="@color/color_<designsystem_color_name>)
         android:text="Hello World!" />
 ```
 > This will look broken for you in the IDE, but once the app is built it will work.
