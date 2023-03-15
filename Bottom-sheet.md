@@ -1,4 +1,4 @@
-Bottom sheet is a component designed for you to display content anchored to the bottom of your page for people to use.
+Bottom sheet is a component designed for you to display content anchored to the bottom of your page for people to use. This is considered a modal, a mode that people go to but still maintain focus to the context they are in.
 
 # Inspiration
 - Android: [Material Design 2 Bottom Sheets](https://m2.material.io/components/sheets-bottom)
