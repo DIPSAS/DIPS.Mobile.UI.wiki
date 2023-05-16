@@ -1,4 +1,4 @@
-DIPS delivers a set of icons that you can use in your app. These icons are used by the components delivered from the library as well. [The icons are located in the mobile design tokens repository.](https://github.com/DIPSAS/DIPS.Mobile.DesignTokens/tree/main/src/tokens/icons).
+DIPS delivers a set of icons that you can use in your app. These icons are used by the components delivered from the library as well. [The icons are located in the mobile design tokens repository.](https://github.com/DIPSAS/DIPS.Mobile.DesignTokens/tree/main/src/tokens/icons)
 
 #### Usage
 The icons are available for you to use in different scenarios for you:
