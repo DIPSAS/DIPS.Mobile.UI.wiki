@@ -1,4 +1,4 @@
-All the colors available are exported from our Design System and transformed for you to use from [DIPS.Mobile.DesignTokens](https://github.com/DIPSAS/DIPS.Mobile.DesignTokens) repository. The colors are available for you to use in .NET Standard, but also in the platform code.
+DIPS deliveries a set of colors that are used by the components. All the colors available are exported from our Design System and transformed for you to use from [DIPS.Mobile.DesignTokens](https://github.com/DIPSAS/DIPS.Mobile.DesignTokens) repository. The colors are available for you to use in .NET Standard, but also in the platform code.
 
 > By default, all the components from this component library will have the default color from our design system, but if you need to override them there should be a way for you to do that for each component.
 
