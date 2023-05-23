@@ -4,6 +4,8 @@ Apps that use the library will automatically get a DIPS splash screen when the a
 
 > From Android 12 and beyond it will animate using [this splash screen.](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Platforms/Android/Resources/drawable-v31/splash_logo.xml)
 
+### Getting started
+Remove `<MauiSplashScreen ...>` from your `.csproject`.
 
 ### Turn it off
 If you do not want to use the integrated splash screen, turn it off by setting the following property in your `.csproj`:
