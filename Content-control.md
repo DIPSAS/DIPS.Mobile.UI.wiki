@@ -27,6 +27,8 @@ The responsibility of the selector is to take the `SelectorItem` as a input to t
 </dui:ContentControl>
 ```
 
+> In this example, we have created our own `MyTemplateSelector`. This selector will get passed `MyState` to the `SelectTemplate` method, where we use the state to pick a `DataTemplate` that matches the state. The `SelectTemplate` method will run every time `MyState` changes.
+
 # Tips
 For convince, DIPS Mobile UI delivers a set of `DataTemplateSelector` that you can use. These are found [here](https://github.com/DIPSAS/DIPS.Mobile.UI/tree/main/src/library/DIPS.Mobile.UI/Components/Content/DataTemplateSelectors).
 
