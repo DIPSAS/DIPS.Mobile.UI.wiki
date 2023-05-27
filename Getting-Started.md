@@ -1,3 +1,10 @@
+# Nuget
+DIPS.Mobile.UI is available to download from [nuget.org](https://www.nuget.org/packages/DIPS.Mobile.UI). The easiest way to add the library to your .NET MAUI project is to use a terminal and run:
+
+```
+> dotnet add package DIPS.Mobile.UI
+```
+
 # Builder
 In your `MauiProgram.cs`:
 ```csharp
