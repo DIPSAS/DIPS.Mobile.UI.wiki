@@ -11,12 +11,10 @@ A skeleton is an animated placeholder that occupies space in the page that is lo
     <dui:SkeletonView.Shapes>
         <dui:SkeletonShape  />
     </dui:SkeletonView.Shapes>
-    <dui:SkeletonView.MainContent>
-        <dui:ListItem Title="Name"
-                      Subtitle="This is the item that will load">
-            <dui:Label Text="Amund Amundsen" />
-        </dui:ListItem>
-    </dui:SkeletonView.MainContent>
+    <dui:ListItem Title="Name"
+                  Subtitle="This is the item that will load">
+        <dui:Label Text="Amund Amundsen" />
+    </dui:ListItem>
 </dui:SkeletonView>
 ```
 
