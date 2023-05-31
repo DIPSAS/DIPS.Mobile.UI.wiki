@@ -29,8 +29,7 @@ There are three types of date/time pickers:
 - [DateAndTimePicker](#dateandtimepicker)
 
 # Inspiration
-All of the date pickers use the same inspiration:
-- Android: [Material Design 2 - Date Pickers](https://m2.material.io/components/date-pickers/android#using-date-pickers)
+- Android: [Material Design 2 - Date Pickers](https://m2.material.io/components/date-pickers/android#using-date-pickers) & [Material Design 2 - Time Pickers](https://m2.material.io/components/time-pickers)
 - iOS: [Pickers - Human Interface Guidelines](https://developer.apple.com/design/human-interface-guidelines/components/selection-and-input/pickers/)
 
 <br />
