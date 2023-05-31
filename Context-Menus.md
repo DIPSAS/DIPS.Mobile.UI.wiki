@@ -29,3 +29,6 @@ This mode requires people to long-tap the `Element` to show the context menu. On
 
 # Known Limitations
 - Context menus can not be attached to `ToolbarItems`.
+
+# Properties
+Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ContextMenus/ContextMenu.Properties.cs) to further customize and use it.

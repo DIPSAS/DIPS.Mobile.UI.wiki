@@ -33,5 +33,5 @@ The responsibility of the selector is to take the `SelectorItem` as a input to t
 For convince, DIPS Mobile UI delivers a set of `DataTemplateSelector` that you can use. These are found [here](https://github.com/DIPSAS/DIPS.Mobile.UI/tree/main/src/library/DIPS.Mobile.UI/Components/Content/DataTemplateSelectors).
 
 # Properties
-Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Content/ContentControl.Properties.cs) to further customise and use it.
+Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Content/ContentControl.Properties.cs) to further customize and use it.
   
