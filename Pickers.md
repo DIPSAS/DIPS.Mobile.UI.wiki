@@ -48,7 +48,7 @@ Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.
 <br />
 
 ## HorizontaInlineDatePicker
-If you need to display a horizontal line that people can swipe to select dates, you can use the `HorizontalInlineDatePicker`. 
+If you need to display a horizontal line that people can swipe to select dates, you can use the `HorizontalInlineDatePicker`. People can tap the selected date to get a native `DatePicker` to select the date from.
 
 ### Usage
 ```xml
