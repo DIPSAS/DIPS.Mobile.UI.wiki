@@ -47,6 +47,17 @@ Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.
 
 <br />
 
+## HorizontaInlineDatePicker
+If you need to display a horizontal line that people can swipe to select dates, you can use the `HorizontalInlineDatePicker`. People can tap the selected date to get a native `DatePicker` to select the date from.
+
+### Usage
+```xml
+<dui:HorizontaInlineDatePicker SelectedDate="{Binding SelectedBirthday}"/>
+```
+
+### Properties
+Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Pickers/DatePicker/HorizontalInLine/HorizontalInlineDatePicker.Properties.cs) to further customise and use it.
+
 ## Time Picker
 A `TimePicker` should be used by you to let people pick a time. The `TimePicker` is an in-line button with a title that people tap to start picking the time. When a time is picked, the time will be displayed as part of the in-line button.
 
