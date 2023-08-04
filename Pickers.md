@@ -17,6 +17,32 @@ In the following example, the item picker is populated by a list of `Person` nam
 ## UX Considerations
 You should select a proper `Mode` for the item picker depending on the size of each item and the length of the items to pick from. `ContextMenu` mode is preferred if the number of items are short and the length of each item to display is short, otherwise `BottomSheet` is preferred. 
 
+## Customise each item
+You can customise how the item for people to pick look. This can only be done when the item picker is presented as a bottom sheet.
+
+```xml
+<dui:ItemPicker Mode="BottomSheet"
+                SelectedItem="{Binding SelectedPerson}"
+                ItemsSource="{Binding People}"
+                ItemDisplayProperty="DisplayName">
+    <dui:ItemPicker.BottomSheetConfiguration>
+        <dui:BottomSheetConfiguration>
+            <dui:BottomSheetConfiguration.SelectableItemTemplate>
+                <ControlTemplate>
+                    <dui:Label Text="{TemplateBinding Item.FirstName}"
+                               BackgroundColor="{TemplateBinding IsSelected, Converter={dui:BoolToObjectConverter 
+                                                   TrueObject={dui:Colors color_success_light}, 
+                                                   FalseObject={dui:Colors color_error_light}}}" />
+                </ControlTemplate>
+            </dui:BottomSheetConfiguration.SelectableItemTemplate>
+        </dui:BottomSheetConfiguration>
+    </dui:ItemPicker.BottomSheetConfiguration>
+</dui:ItemPicker>
+```
+This is achieved by using `ControlTemplate` and `TemplateBinding`. Template bindings let you bind to the library properties. The properties you can bind to is:
+- `Item` - Your object in the list of items to pick from. The items is the ones you set in `ItemPicker.ItemsSource`.
+- `IsSelected` - A boolean property that determines if people have selected your object or not. Use this to customise your view so people know that the item is selected or not.
+
 ## Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Pickers/ItemPicker/ItemPicker.Properties.cs) to further customise and use it.
 
