@@ -1,5 +1,5 @@
 # ListItem
-![image](https://github.com/DIPSAS/DIPS.Mobile.UI/assets/2527084/3e1e7f54-6257-451c-8886-4fd1faef96cd)
+![image](https://github.com/DIPSAS/DIPS.Mobile.UI/assets/2527084/7f83d0df-e968-44ca-8661-9f2dbb031d4a)
 
 List item is a component designed to be used in a vertical list. It contains the following visual elements:
 1. **Container**
