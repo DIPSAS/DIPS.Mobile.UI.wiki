@@ -26,11 +26,11 @@ To use the colors in a Android xml file:
 ## Code
 To transform the color to a `AColor` you can use the following method:
 ```csharp
-Colors.GetColor((ColorName.<designsystem-color-name>).ToAndroid();
+Colors.GetColor((ColorName.<designsystem-color-name>).ToPlatform();
 ```
 # iOS
 ## Code
 To transform the color to a `UIColor` you can use the following method:
 ```csharp
-Colors.GetColor(ColorName.<designsystem-color-name>).ToUIColor();
+Colors.GetColor(ColorName.<designsystem-color-name>).ToPlatform();
 ```
