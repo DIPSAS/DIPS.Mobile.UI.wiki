@@ -1,4 +1,3 @@
-# ListItem
 ![image](https://github.com/DIPSAS/DIPS.Mobile.UI/assets/2527084/7f83d0df-e968-44ca-8661-9f2dbb031d4a)
 
 List item is a component designed to be used in a vertical list. It contains the following visual elements:
@@ -15,7 +14,7 @@ List item is a component designed to be used in a vertical list. It contains the
 6. **Underlying Content**
     - A container that holds the content that resides below the title and the subtitle.
 
-# Usage
+## Usage
 In this example, the `ListItem` contains an `ItemPicker`.
 ```xml
 <dui:ListItem Title="Person">
@@ -28,16 +27,18 @@ In this example, the `ListItem` contains an `ItemPicker`.
 </dui:ListItem>
 ```
 
+## Properties
+Inspect the [ListItem properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/ListItem.Properties.cs) to further customise and use it.
+
+# Extensions
 ## NavigationListItem
-We have also created a `NavigationListItem` which is derived from `ListItem`. Its sole purpose is to navigate the user when it's tapped.
+`NavigationListItem` is derived from `ListItem`, and the purpose of the component is for people to interact with it to navigate out of the current context. 
 
 ### Usage
 ```xml
   <dui:NavigationListItem Title="Navigate"
-                          Command="{Binding TestCommand}" />
+                          Command="{Binding NavigationCommand}" />
 ```
 
 ### Properties
 Inspect the [NavigationListItem properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/NavigationListItem.cs) to further customise and use it.
-
-Inspect the [ListItem properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/ListItem.Properties.cs) to further customise and use it.
