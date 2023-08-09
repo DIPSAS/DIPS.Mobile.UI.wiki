@@ -14,6 +14,8 @@ List item is a component designed to be used in a vertical list. It contains the
 6. **Underlying Content**
     - A container that holds the content that resides below the title and the subtitle.
 
+> Every visual element inside the container is optional.
+
 ## Usage
 In this example, the `ListItem` contains an `ItemPicker`.
 ```xml
