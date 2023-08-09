@@ -17,7 +17,7 @@ List item is a component designed to be used in a vertical list. It contains the
 > Every visual element inside the container is optional.
 
 ## Usage
-In this example, the `ListItem` contains an `ItemPicker`.
+In this example, the `ListItem` contains an `ItemPicker`. The `ItemPicker` will be the items `InlineContent` in this case.
 ```xml
 <dui:ListItem Title="Person">
     <dui:ItemPicker Mode="ContextMenu"
