@@ -60,6 +60,9 @@ In this example, people can select people to send a message to. When people pick
 </dui:MultiItemsPicker>
 ```
 
+## Customise each item
+This can be done the exact same way as with [ItemPicker](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Pickers#customise-each-item).
+
 ## Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/mainsrc/library/DIPS.Mobile.UI/Components/Pickers/MultiItemsPicker/MultiItemsPicker.Properties.cs) to further customise and use it.
 
