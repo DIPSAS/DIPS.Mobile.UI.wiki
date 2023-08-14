@@ -29,16 +29,35 @@ In this example, the `ListItem` contains an `ItemPicker`. The `ItemPicker` will 
 </dui:ListItem>
 ```
 
-## Customizing a ListItem
-The ListItem has additional _options_ properties: 
+## Customising a ListItem
+The container of the `ListItem` is a using a grid system. This means that each visual part has preset width and height constraints. These and more properties that controls the appearance and the behavior of each visual element can be found in the following `ListItem` properties and classes: 
+
 - [TitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Title/Options.Properties.cs)
 - [SubtitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Subtitle/Options.Properties.cs)
 - [IconOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Icon/Options.Properties.cs)
 - [InLineContentOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/InLineContent/Options.Properties.cs)
+- [ListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/ExtendedListItems/ListItem.Properties.cs)
 
-Inspect these Options classes to further customize the component. 
+These can be set like so:
+```xml
+<dui:ListItem>
+    <dui:ListItem.IconOptions>
+        <dui:Options ... />
+    </dui:ListItem.IconOptions>
+    <dui:ListItem.TitleOptions>
+        <dui:Options ... />
+    </dui:ListItem.TitleOptions>
+    <dui:ListItem.SubtitleOptions>
+        <dui:Options ... />
+    </dui:ListItem.SubtitleOptions>
+    <dui:ListItem.InLineContentOptions>
+        <dui:Options .../>
+    </dui:ListItem.InLineContentOptions>
+</dui:ListItem>
+```
 
-In this example, `InLineContent` is set to be horizontally at the start:
+### Example
+In this example, `InLineContent` is set to be horizontally at the start. This makes the gap between the `Title` and the `InLineContent` smaller.
 
 ```xml
 <dui:ListItem Title="Test">
@@ -61,11 +80,6 @@ A `TypeConverter` is in place when setting the `InLineContent` and `UnderlyingCo
 <dui:ListItem Title="Test"
               InLineContent="InLineContent" />
 ```
-
-
-
-## Properties
-Inspect the [ListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/ExtendedListItems/ListItem.Properties.cs) to further customize and use it.
 
 ## List Item Extensions
 We have made extensions to `ListItem` to remove boilerplate code for something that the consumers often has use of. 
