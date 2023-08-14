@@ -32,26 +32,26 @@ In this example, the `ListItem` contains an `ItemPicker`. The `ItemPicker` will 
 ## Customising a ListItem
 The container of the `ListItem` is a using a grid system. This means that each visual part has preset width and height constraints. These and more properties that controls the appearance and the behavior of each visual element can be found in the following `ListItem` properties and classes: 
 
-- [TitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Title/Options.Properties.cs)
-- [SubtitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Subtitle/Options.Properties.cs)
-- [IconOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Icon/Options.Properties.cs)
-- [InLineContentOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/InLineContent/Options.Properties.cs)
-- [ListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/ExtendedListItems/ListItem.Properties.cs)
+- [TitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Title/TitleOptions.Properties.cs)
+- [SubtitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Subtitle/SubtitleOptions.Properties.cs)
+- [IconOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Icon/IconOptions.Properties.cs)
+- [InLineContentOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/InLineContent/InLineContentOptions.Properties.cs)
+- [ListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/ListItem.Properties.cs)
 
 These can be set like so:
 ```xml
 <dui:ListItem>
     <dui:ListItem.IconOptions>
-        <dui:Options ... />
+        <dui:IconOptions ... />
     </dui:ListItem.IconOptions>
     <dui:ListItem.TitleOptions>
-        <dui:Options ... />
+        <dui:TitleOptions ... />
     </dui:ListItem.TitleOptions>
     <dui:ListItem.SubtitleOptions>
-        <dui:Options ... />
+        <dui:SubtitleOptions ... />
     </dui:ListItem.SubtitleOptions>
     <dui:ListItem.InLineContentOptions>
-        <dui:Options .../>
+        <dui:InLineContentOptions .../>
     </dui:ListItem.InLineContentOptions>
 </dui:ListItem>
 ```
