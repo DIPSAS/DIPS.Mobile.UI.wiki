@@ -48,6 +48,22 @@ Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.
 
 <br />
 
+# Multi Items Picker
+A multi items picker should be used by you to let people pick an multiple items from a list of items. The item picker is an in-line button with a placeholder that people tap to start picking from the items. When an item is picked, the items will be displayed as a horizontal list of items. When the max size of the parents width is reached, the items will be merged together to a single number of items.
+
+## Usage
+In this example, people can select people to send a message to. When people pick items the `SelectedItemCommand` property will be executed with the list of items. You can also use the `SelectedItems` property to pre-set or get updates when people select items.
+```xml
+<dui:MultiItemsPicker Placeholder="{x:Static localizedStrings:LocalizedStrings.To}"
+                      ItemsSource="{x:Static sampleData:SampleDataStorage.People}"
+                      SelectedItemCommand="{Binding YourCommand}">
+</dui:MultiItemsPicker>
+```
+
+## Properties
+Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/mainsrc/library/DIPS.Mobile.UI/Components/Pickers/MultiItemsPicker/MultiItemsPicker.Properties.cs) to further customise and use it.
+
+
 # Date/Time Pickers
 There are three types of date/time pickers:
 - [DatePicker](#date-picker)
