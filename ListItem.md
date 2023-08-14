@@ -1,0 +1,100 @@
+![image](https://github.com/DIPSAS/DIPS.Mobile.UI/assets/2527084/7f83d0df-e968-44ca-8661-9f2dbb031d4a)
+
+List item is a component designed to be used in a vertical list. It contains the following visual elements:
+1. **Container**
+    - The container that holds the view elements.
+2. **Icon**
+    - The icon for the list item.
+3. **Title**
+    - The title of the list item.
+4. **Subtitle**
+    - The sub title of the list item.
+5. **InLineContent**
+    - A container that holds the content that resides in-line with the title and the subtitle.
+6. **UnderlyingContent**
+    - A container that holds the content that resides below the Title, Subtitle, Icon and InlineContent.
+
+> Every visual element inside the container is optional.
+
+## Usage
+In this example, the `ListItem` contains an `ItemPicker`. The `ItemPicker` will be placed in the `InLineContent` container.
+```xml
+<dui:ListItem Title="Person">
+    <dui:ItemPicker Mode="ContextMenu"
+                    Placeholder="Select Person"
+                    SelectedItem="{Binding SelectedPerson}"
+                    ItemsSource="{Binding People}"
+                    ItemDisplayProperty="DisplayName">
+    </dui:ItemPicker>
+</dui:ListItem>
+```
+
+## Customizing a ListItem
+The ListItem has additional _options_ properties: 
+- [TitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Title/Options.Properties.cs)
+- [SubtitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Subtitle/Options.Properties.cs)
+- [IconOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Icon/Options.Properties.cs)
+- [InLineContentOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/InLineContent/Options.Properties.cs)
+
+Inspect these Options classes to further customize the component. 
+
+In this example, `InLineContent` is set to be horizontally at the start:
+
+```xml
+<dui:ListItem Title="Test">
+    <dui:ListItem.InLineContentOptions>
+        <inLineContent:Options HorizontalOptions="Start" />
+    </dui:ListItem.InLineContentOptions>
+    
+    <dui:ItemPicker Mode="ContextMenu"
+                    Placeholder="Person"
+                    SelectedItem="{Binding SelectedPerson}"
+                    ItemsSource="{Binding People}"
+                    ItemDisplayProperty="DisplayName" />
+</dui:ListItem>
+```
+
+## Tips and tricks
+A `TypeConverter` is in place when setting the `InLineContent` and `UnderlyingContent` directly on the `ListItem`. In this example a label will be automatically generated in the `InLineContent` container:
+
+```xml
+<dui:ListItem Title="Test"
+              InLineContent="InLineContent" />
+```
+
+
+
+## Properties
+Inspect the [ListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/ExtendedListItems/ListItem.Properties.cs) to further customize and use it.
+
+## List Item Extensions
+We have made extensions to `ListItem` to remove boilerplate code for something that the consumers often has use of. 
+
+### NavigationListItem
+`NavigationListItem` is derived from `ListItem`, and the purpose of the component is to automatically place a navigation icon in the `InLineContent` container. However, if you explicitly set the `InLineContent`, it will be placed alongside the navigation icon.
+
+#### Usage
+```xml
+  <dui:NavigationListItem Title="Navigate"
+                          Command="{Binding NavigationCommand}"
+                          InLineContent="I am with navigation icon" />
+```
+
+#### Properties
+Inspect the [NavigationListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/NavigationListItem.Properties.cs) to further customise and use it.
+
+
+### LoadableListItem
+`LoadableListItem`'s purpose is to display a ListItem that has a built-in spinner for something to load. It also has the capacity to let users know that something went wrong. The `InLineContent` will be displayed only when the `LoadableListItem` is not busy or and nothing went wrong.
+
+#### Usage
+This is an example where the InLineContent will be displayed when both IsBusy and IsError is false.
+```xml
+<dui:LoadableListItem IsBusy="{Binding IsBusy}"
+                      IsError="{Binding IsError}"
+                      Title="LoadableListItem"
+                      InLineContent="All systems working!" />
+```
+
+#### Properties
+Inspect the [LoadableListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/LoadableListItem.Properties.cs) to further customise and use it.
