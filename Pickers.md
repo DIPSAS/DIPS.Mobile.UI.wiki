@@ -126,3 +126,20 @@ A `DateAndTimePicker` should be used by you to let people pick both a date -and 
 
 ### Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Pickers/DateAndTimePicker/DateAndTimePicker.Properties.cs) to further customize and use it.
+
+# SegmentedControl
+SegmentedControl lets people pick a single or multiple item(s) from a in line horizontal scrollable list of item. When people select an item the item will be marked as checked. 
+
+## Usage
+```xml
+<dui:SegmentedControl ItemsSource="{Binding People}" SelectedItem="{Binding PickedPerson}" ItemDisplayProperty="DisplayName" SelectionMode="Single" />
+```
+
+## Detecting people selecting items
+There is different ways of detecting when people select an item from the segmented control.
+- Events, `DidSelectItem` / `DidDeSelectItem`
+- Commands, `SelectedItemCommand` / `DeSelectedItemCommand`
+- Properties, `SelectedItem` (`SelectionMode=Single`) / `SelectedItems` (`SelectionMode=Multi`)
+
+## Properties
+Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Pickers/SegmentedControl/SegmentedControl.Properties.cs) to further customize and use it.
