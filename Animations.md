@@ -14,7 +14,7 @@ XAML Shared:
 
 ## Tips and tricks
 ### Detect animation completed
-To know when an animation has completed, use subscribe to SKLottieView.PropertyChanged. Inspect the `args` to know that `IsCompleted` property changed. If it changes, it will be completed when `IsCompleted` is `true`. 
+To know when an animation has completed, subscribe to `SKLottieView.PropertyChanged`. Inspect the `PropertyChangedEventArgs` to know that `IsCompleted` property changed. If it changes, it will be completed when `IsCompleted` is `true`. 
 
 ## Turn it off
 If you do not use our animations and are worried your app including animations that are not needed, you can turn it off by setting the following property in your `.csproj`:
