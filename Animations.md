@@ -1,7 +1,7 @@
 DIPS delivers a set of animated images that you can use in your app. [The animations are located in the mobile design tokens repository.](https://github.com/DIPSAS/DIPS.Mobile.DesignTokens/tree/main/src/tokens/animations)
 
 #### Usage
-The animations are available for you to use together with SKLottieView from [SkiaSharp.Extended.UI.Maui](https://github.com/mono/SkiaSharp.Extended):
+The animations are available for you to use with SKLottieView from [SkiaSharp.Extended.UI.Maui](https://mono.github.io/SkiaSharp.Extended/api/ui-maui/):
 
 XAML Shared:
 ```xml
@@ -13,7 +13,7 @@ XAML Shared:
 ```
 
 ### Turn it off
-If you do not use our icons and are worried your app including icons that are not needed, you can turn it off by setting the following property in your `.csproj`:
+If you do not use our animations and are worried your app including animations that are not needed, you can turn it off by setting the following property in your `.csproj`:
 
 ```xml
 <PropertyGroup>
