@@ -1,7 +1,7 @@
 DIPS delivers a set of animated images that you can use in your app. [The animations are located in the mobile design tokens repository.](https://github.com/DIPSAS/DIPS.Mobile.DesignTokens/tree/main/src/tokens/animations)
 
 #### Usage
-The animations are available for you to use with SKLottieView from [SkiaSharp.Extended.UI.Maui](https://mono.github.io/SkiaSharp.Extended/api/ui-maui/):
+The animations are available for you to use with [SKLottieView](https://mono.github.io/SkiaSharp.Extended/api/ui-maui/sklottieview) from [SkiaSharp.Extended.UI.Maui](https://mono.github.io/SkiaSharp.Extended/api/ui-maui/):
 
 XAML Shared:
 ```xml
