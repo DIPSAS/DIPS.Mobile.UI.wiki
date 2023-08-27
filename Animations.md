@@ -6,9 +6,9 @@ The animations are available for you to use together with SKLottieView from [Ski
 XAML Shared:
 ```xml
 <skia:SKLottieView 
-Source= "{dui:Animations saved}" 
-HeightRequest="{dui:Sizes size_25}" 
-WidthRequest="{dui:Sizes size_25}"                                   />               
+    Source= "{dui:Animations saved}" 
+    HeightRequest="{dui:Sizes size_25}" 
+    WidthRequest="{dui:Sizes size_25}"                                   />               
 ```
 
 ### Turn it off
