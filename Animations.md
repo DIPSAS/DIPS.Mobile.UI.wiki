@@ -8,7 +8,8 @@ XAML Shared:
 <skia:SKLottieView 
     Source= "{dui:Animations saved}" 
     HeightRequest="{dui:Sizes size_25}" 
-    WidthRequest="{dui:Sizes size_25}"                                   />               
+    WidthRequest="{dui:Sizes size_25}"
+/>               
 ```
 
 ### Turn it off
