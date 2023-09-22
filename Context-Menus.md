@@ -24,8 +24,24 @@ There are two context menu-modes:
 ## Pressed
 This mode only requires people to tap to show a context menu.
 
+```xml
+ <dui:Button Text="Open context menu" dui:ContextMenuEffect.Mode="Pressed">
+    <dui:ContextMenuEffect.Menu>
+        ...
+    </dui:ContextMenuEffect.Menu> 
+</dui:Button>
+```
 ## LongPressed 
 This mode requires people to long-tap the `Element` to show the context menu. On iOS a "preview" context menu will be used.
+dui:ContextMenuEffect.Mode="LongPressed"
+
+```xml
+ <dui:Button Text="Open context menu" dui:ContextMenuEffect.Mode="LongPressed">
+    <dui:ContextMenuEffect.Menu>
+        ...
+    </dui:ContextMenuEffect.Menu> 
+</dui:Button>
+```
 
 # Known Limitations
 - Context menus can not be attached to `ToolbarItems`.
