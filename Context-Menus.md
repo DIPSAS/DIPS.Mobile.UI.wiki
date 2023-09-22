@@ -22,7 +22,7 @@ There are two context menu-modes:
 - LongPressed
 
 ## Pressed
-This mode only requires people to tap to show a context menu.
+This mode requires people to tap to show a context menu.
 
 ```xml
  <dui:Button Text="Open context menu" dui:ContextMenuEffect.Mode="Pressed">
@@ -31,9 +31,11 @@ This mode only requires people to tap to show a context menu.
     </dui:ContextMenuEffect.Menu> 
 </dui:Button>
 ```
+
 ## LongPressed 
-This mode requires people to long-tap the `Element` to show the context menu. On iOS a "preview" context menu will be used.
-dui:ContextMenuEffect.Mode="LongPressed"
+This mode requires people to long-tap the `Element` to show the context menu.
+
+> On iOS a "preview" of the `Element` will be displayed.
 
 ```xml
  <dui:Button Text="Open context menu" dui:ContextMenuEffect.Mode="LongPressed">
