@@ -11,8 +11,6 @@ By default the Button's style is set to `PrimaryLarge`.
 
 There is also the possibility to set a Button's Image to the right side by setting the `ImagePlacement` property to `Right`.
 
-<br/>
-
 # Usage
 In the following example a Button's style is set to `SecondaryLarge`:
 
