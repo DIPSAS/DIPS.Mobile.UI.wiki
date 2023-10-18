@@ -2,7 +2,6 @@ A button initiates an instantaneous action when people tap it.
 
 # Styles
 A button can change its visual style based on size, color, and shape. The styles available for you to use can be found [here](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Resources/Styles/Button/ButtonStyle.cs).
-A Button can have several different styles:
 
 > By default the button's style is set to `PrimaryLarge`.
 
