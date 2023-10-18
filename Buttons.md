@@ -6,8 +6,7 @@ A button can change its visual style based on size, color, and shape. The styles
 > By default the button's style is set to `PrimaryLarge`.
 
 The styles are grouped into roles:
-- **Primary** : 
-Use primary button for the main action or to move the people to the next step in their flow.
+- **Primary** - Use primary button for the main action or to move the people to the next step in their flow.
 > Example use case: Navigate people to their the next step in a step-by-step process, or to submit a form.
 - **Secondary** : Use secondary buttons for secondary actions.
 > Example use case: Allow people to get back to a previous step in the process, or as non-necessary actions.
