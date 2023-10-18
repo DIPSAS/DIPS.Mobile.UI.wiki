@@ -1,24 +1,14 @@
+A button initiates an instantaneous action when people tap it.
+
 # Styles
+A button can change its visual style based on size, color, and shape. The styles available for you to use can be found [here](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Resources/Styles/Button/ButtonStyle.cs).
 A Button can have several different styles:
-- `PrimaryLarge`
-- `PrimarySmall`
-- `PrimaryRoundedSmall`
-- `PrimaryRoundedLarge`
-- `SecondaryLarge`
-- `SecondarySmall`
-- `SecondaryRoundedSmall`
-- `SecondaryRoundedLarge`
-- `GhostLarge`
-- `GhostSmall`
-- `GhostRoundedLarge`
-- `GhostRoundedSmall`
 
-By default the Button's style is set to `PrimaryLarge`.
+> By default the button's style is set to `PrimaryLarge`.
 
-There is also the possibility to set a Button's Image to the right side by setting the `ImagePlacement` property to `Right`.
 
 # Usage
-In the following example a Button's style is set to `SecondaryLarge`:
+## Using styles:
 
 ```xml
 <dui:Button Style="{dui:Styles Button=SecondaryLarge}"          
@@ -26,6 +16,15 @@ In the following example a Button's style is set to `SecondaryLarge`:
             Command="{Binding Something}" />
 ```
 
+## Rounded button with a image:
+```xml
+<dui:Button Style="{dui:Styles Button=SecondaryRoundedLarge}"          
+            ImageSource="{dui:Icons bell_line}"
+            Command="{Binding Something}" />
+```
+> Do not use `Text` with a `ImageSource` when creating rounded buttons, as this will lead to bad UX.
+
+## Image placement:
 In the following example a Button's Image is set to the right side of the Button's text. Also the Button's style is implicitly set to `PrimaryLarge`.
 
 ```xml
