@@ -16,7 +16,7 @@ Use primary button for the main action or to move the people to the next step in
 
 
 # Usage
-## Using styles:
+## Using styles
 
 ```xml
 <dui:Button Style="{dui:Styles Button=SecondaryLarge}"          
@@ -24,7 +24,7 @@ Use primary button for the main action or to move the people to the next step in
             Command="{Binding Something}" />
 ```
 
-## Rounded button with a image:
+## Rounded button with a image
 ```xml
 <dui:Button Style="{dui:Styles Button=SecondaryRoundedLarge}"          
             ImageSource="{dui:Icons bell_line}"
@@ -32,7 +32,7 @@ Use primary button for the main action or to move the people to the next step in
 ```
 > Do not use `Text` with a `ImageSource` when creating rounded buttons, as this will lead to bad UX.
 
-## Text and image.
+## Text and image
 ```xml
 <dui:Button ImageSource="{dui:Icons bell_line}"
             ImagePlacement="Right"
