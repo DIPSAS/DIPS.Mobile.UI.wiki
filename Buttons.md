@@ -32,9 +32,7 @@ Use primary button for the main action or to move the people to the next step in
 ```
 > Do not use `Text` with a `ImageSource` when creating rounded buttons, as this will lead to bad UX.
 
-## Image placement:
-In the following example a Button's Image is set to the right side of the Button's text. Also the Button's style is implicitly set to `PrimaryLarge`.
-
+## Text and image.
 ```xml
 <dui:Button ImageSource="{dui:Icons bell_line}"
             ImagePlacement="Right"
