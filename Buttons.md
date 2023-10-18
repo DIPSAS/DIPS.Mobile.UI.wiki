@@ -2,10 +2,16 @@
 A Button can have several different styles:
 - `PrimaryLarge`
 - `PrimarySmall`
+- `PrimaryRoundedSmall`
+- `PrimaryRoundedLarge`
 - `SecondaryLarge`
 - `SecondarySmall`
+- `SecondaryRoundedSmall`
+- `SecondaryRoundedLarge`
 - `GhostLarge`
 - `GhostSmall`
+- `GhostRoundedLarge`
+- `GhostRoundedSmall`
 
 By default the Button's style is set to `PrimaryLarge`.
 
