@@ -36,6 +36,8 @@ The container of the `ListItem` is a using a grid system. This means that each v
 - [SubtitleOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Subtitle/SubtitleOptions.Properties.cs)
 - [IconOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Icon/IconOptions.Properties.cs)
 - [InLineContentOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/InLineContent/InLineContentOptions.Properties.cs)
+- [DividerOptions](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/ContextMenu/ContextMenuOptions.Properties.cs)
+- [ContextMenuOption](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Options/Dividers/DividersOptions.Properties.cs)
 - [ListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/ListItem.Properties.cs)
 
 These can be set like so:
@@ -44,15 +46,26 @@ These can be set like so:
     <dui:ListItem.IconOptions>
         <dui:IconOptions ... />
     </dui:ListItem.IconOptions>
+
     <dui:ListItem.TitleOptions>
         <dui:TitleOptions ... />
     </dui:ListItem.TitleOptions>
+    
     <dui:ListItem.SubtitleOptions>
         <dui:SubtitleOptions ... />
     </dui:ListItem.SubtitleOptions>
+
     <dui:ListItem.InLineContentOptions>
-        <dui:InLineContentOptions .../>
+        <dui:InLineContentOptions ... />
     </dui:ListItem.InLineContentOptions>
+
+    <dui:ListItem.DividersOptions>
+        <dui:DividersOptions ... />
+    </dui:ListItem.DividersOptions>
+    
+    <dui:ListItem.ContextMenuOptions>
+        <dui:ContextMenuOptions ... />
+    </dui:ListItem.ContextMenuOptions>
 </dui:ListItem>
 ```
 
