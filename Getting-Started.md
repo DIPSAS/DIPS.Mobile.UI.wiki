@@ -19,6 +19,9 @@ public static Microsoft.Maui.Hosting.MauiApp CreateMauiApp()
 }
 ```
 
+# Label Styles
+Go to [Labels](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Labels#implementation) for implementation of styles for `Label`.
+
 # Platforms
 ## Android
 To get the DIPS Android style (colors and splash screen etc), you will have to modify your `Style` annotation in `MainActivity.cs`:
