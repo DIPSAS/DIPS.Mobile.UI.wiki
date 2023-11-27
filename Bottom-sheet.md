@@ -30,8 +30,11 @@ Or by XAML:
             Command="{dui:OpenBottomSheetCommand {x:Type sheets: MyBottomSheet}}" />
 ```
 
-# UX Considerations
-The bottom sheet will by default be sized to half the screen and for people to drag the bottom sheet down to close it or up to expand it. Use [ShouldFitToContent](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/034cb92c7ad339accc7b775309876be266cc83d9/src/library/DIPS.Mobile.UI/Components/BottomSheets/BottomSheet.Properties.cs#L41) to force the bottom sheet size to the size of the content of the bottom sheet. Be aware that people can not drag the bottom sheet up to expand it when this is activated.
+# Change start position.
+The bottom sheets default position is half of the screen, this can be controlled by setting the `Position` property. To make it position using its size, set the `Position` property to `Fit`.
+
+# Make sure people don't accidentally close it.
+Use `IsInteractiveCloseable` to control whether people can close the bottom sheet by swiping it down (iOS and Android) or back button / back swipe (Android). The bottom sheet is still programatically closable. Use `this.Close()` or `BottomSheetService.Close(bottomSheet)` to close it. 
 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/BottomSheets/BottomSheet.Properties.cs) to further customise and use it.
