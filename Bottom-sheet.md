@@ -30,10 +30,10 @@ Or by XAML:
             Command="{dui:OpenBottomSheetCommand {x:Type sheets: MyBottomSheet}}" />
 ```
 
-# Change start position.
+## Change start position.
 The bottom sheets default position is half of the screen, this can be controlled by setting the `Position` property. To make it position using its size, set the `Position` property to `Fit`.
 
-# Make sure people don't accidentally close it.
+## Make sure people don't accidentally close it.
 Use `IsInteractiveCloseable` to control whether people can close the bottom sheet by swiping it down (iOS and Android) or back button / back swipe (Android). The bottom sheet is still programatically closable. Use `this.Close()` or `BottomSheetService.Close(bottomSheet)` to close it. 
 
 # Properties
