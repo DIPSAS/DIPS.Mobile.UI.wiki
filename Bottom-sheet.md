@@ -21,7 +21,7 @@ Create your bottom sheet by creating a XAML class that derives from `dui:BottomS
 
 Open the bottom sheet using C#:
 ```csharp
-await BottomSheetService.OpenBottomSheet(new MyBottomSheet());
+await BottomSheetService.Open(new MyBottomSheet());
 ```
 
 Or by XAML:
