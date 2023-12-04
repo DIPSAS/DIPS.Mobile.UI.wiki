@@ -12,6 +12,8 @@ Here we place an Entry with no borders and also all the text will be focused upo
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/TextFields/Entry/Entry.Properties.cs) to further customize and use it.
 
+<br>
+
 # Editor
 An 'Editor' allows you to enter and edit multiple lines of text. Also here we have derived from MAUI's implementation of `Editor`: https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/editor?view=net-maui-8.0
 
@@ -29,6 +31,7 @@ Here we place an `Editor` with no borders and also all the text will be focused 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/TextFields/Editor/Editor.Properties.cs) to further customize and use it.
 
+<br>
 
 # InputFields
 
@@ -48,6 +51,8 @@ Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.
 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/TextFields/InputFields/SingleLineInputField.Properties.cs) to further customize and use it.
+
+<br>
 
 ## MultiLineInputField
 
