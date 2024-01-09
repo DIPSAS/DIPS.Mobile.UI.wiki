@@ -40,3 +40,25 @@ In the example below, the control will load the specified views based on the `My
 
 To customize the default implementations you need to do so in the setter of the `MyStateViewModel`
 
+```csharp
+public StateViewModel MyStateViewModel
+    {
+        get => m_myStateViewModel;
+        set
+        {
+            m_myStateViewModel = value;
+
+            m_myStateViewModel.ErrorViewTitle = "This is an error title";
+            m_myStateViewModel.ErrorViewDescription = "Description of the error";
+
+            m_myStateViewModel.RefreshCommand = new Command(async () =>
+            {
+                m_myStateViewModel.IsRefreshing = false;
+                await Task.Delay(1000);
+                // The error is resolved
+                CurrentState = State.Default;
+            });
+        }
+    }
+```
+
