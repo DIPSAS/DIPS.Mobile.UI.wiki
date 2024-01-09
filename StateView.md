@@ -1,6 +1,6 @@
 # StateView Control
 
-The **StateView** control is designed to dynamically load different views based on its `CurrentState` property, which is an enum. The available states include:
+The `StateView` control is designed to dynamically load different views. A `StateViewModel` is given to consumers for configuration of the `StateView` which includes a `CurrentState` property which is an enum. The available states include:
 
 - **None**: No specific state.
 - **Default**: The default state. **(ContentProperty)**
