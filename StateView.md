@@ -3,7 +3,7 @@
 The **StateView** control is designed to dynamically load different views based on its `CurrentState` property, which is an enum. The available states include:
 
 - **None**: No specific state.
-- **Default**: The default state.
+- **Default**: The default state. **(ContentProperty)**
 - **Loading**: Indicates a loading state.
 - **Error**: Represents an error state.
 - **Empty**: Denotes an empty state.
@@ -16,7 +16,9 @@ The **StateView** control is designed to dynamically load different views based 
 
 - **Default Implementation**: Users can utilize the default implementation if consumers have not overridden the state views. They are located here: **url**
 
-- **StateViewModel Configuration**: The `StateViewModel` bindable property allows configuration of default state views.
+- **StateViewModel Configuration**: The `StateViewModel` bindable property allows configuration of the default state views. This is a OneWayToSource, which means that the `StateView` initializes the view model and sends it to you.
+
+- **Animations**: The `StateView` can be configured to fade between the different states.
 
 ## Usage
 
@@ -38,7 +40,7 @@ In the example below, the control will load the specified views based on the `My
 </dui:StateView>
 ```
 
-To customize the default implementations you need to do so in the setter of the `MyStateViewModel`
+To customize the default implementations you need to do so after retrieving it from `StateView` AKA in the setter of the `MyStateViewModel` property. However, it can also be configured later.
 
 ```csharp
 public StateViewModel MyStateViewModel
