@@ -55,7 +55,7 @@ private async Task Initialize()
 } 
 ```
 
-In the example below, the control will load the specified views based on the `MyState` property. If consumers have not overridden the state views, it will use the default implementations.
+In the example below, the control will load the specified views based on the `CurrentState` property of `MyStateViewModel`. If consumers have not overridden the state views, it will use the default implementations.
 
 ```xaml
 <dui:StateView StateViewModel="{Binding MyStateViewModel}">
