@@ -2,7 +2,6 @@
 
 The `StateView` control is designed to dynamically load different views. A `StateViewModel` is given to consumers for configuration of the `StateView` which includes a `CurrentState` property which is an enum. The available states include:
 
-- **None**: No specific state.
 - **Default**: The default state. **(ContentProperty)**
 - **Loading**: Indicates a loading state.
 - **Error**: Represents an error state.
@@ -18,27 +17,20 @@ The `StateView` control is designed to dynamically load different views. A `Stat
 
 - **StateViewModel Configuration**: The `StateViewModel` bindable property allows configuration of the default state views. This is a OneWayToSource, which means that the `StateView` initializes the view model and sends it to you.
 
-- **Animations**: The `StateView` can be configured to fade between the different states.
+- **Animations**: The `StateView` can be configured to fade between the different states. **If** `ShouldUpdateViewWhenStateSetToSame`property is set to true, the content of StateView will be set to the same view that is already visible, this can be useful if animations are enabled, so that a "refresh effect" is apparent.
 
 ## Usage
 
-To use the `StateView` control, bind to its `StateViewModel` property. Then in its setter you can define the state that `StateView` should start in.
+To use the `StateView` control, bind the `StateViewModel` property to a `StateViewModel` created in your viewmodel. In `StateViewModel`'s constructor you can define its starting state. 
+
+> If the `StateViewModel` property has not been set a `Label` will show explaining that the `StateViewModel` has not been set.
 
 ### Example
 
-In the example below, we have bound the `MyStateViewModel` to the `StateViewModel` property on `StateView`. Here we set the `StateView`'s state to `Loading`. Later the state will be set to either `Default` or `Error` state depending on if something went wrong. 
+In the example below, we have bound the `MyStateViewModel` to the `StateViewModel` property on `StateView`. Here we set the starting state state to `Loading`. Later the state will be set to either `Default` or `Error` state depending on if something went wrong. 
 
 ```csharp
-public StateViewModel MyStateViewModel
-{
-    get => m_myStateViewModel;
-    set
-    {
-        m_myStateViewModel = value;
-
-        m_myStateViewModel.CurrentState = State.Loading;
-    }
-}
+public StateViewModel MyStateViewModel {get;set;} = new StateViewModel(State.Loading);
 
 private async Task Initialize()
 {
@@ -55,7 +47,7 @@ private async Task Initialize()
 } 
 ```
 
-In the example below, the control will load the specified views based on the `CurrentState` property of `MyStateViewModel`. If consumers have not overridden the state views, it will use the default implementations.
+In the example below, the control will load the specified views based on the `CurrentState` property of `MyStateViewModel`. If consumers have not overridden the state views, it will use the default implementations. In this example we only override the `LoadingView`, but every view can be overriden.
 
 ```xaml
 <dui:StateView StateViewModel="{Binding MyStateViewModel}">
@@ -67,4 +59,25 @@ In the example below, the control will load the specified views based on the `Cu
     <dui:Label Text="This is the default view!" />
 
 </dui:StateView>
+```
+
+## Limitations
+On **Android** we have observed that wrapping the `StateView` around a `RefreshView` will not show the content:
+
+```xaml
+<dui:StateView StateViewModel="{Binding MyStateViewModel}">
+    <dui:RefreshView>
+        <dui:Label Text="This is my default view!">
+    </dui:RefreshView>
+</dui:StateView>
+```
+
+To work around this issue you can instead wrap the `RefreshView` around `StateView`:
+
+```xaml
+<dui:RefreshView>
+    <dui:StateView StateViewModel="{Binding MyStateViewModel}">
+            <dui:Label Text="This is my default view!">
+    </dui:StateView>
+</dui:RefreshView>
 ```
