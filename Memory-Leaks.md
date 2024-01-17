@@ -1,0 +1,1 @@
+MAUI : https://github.com/dotnet/maui/wiki/Memory-Leaks
