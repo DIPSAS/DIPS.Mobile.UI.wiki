@@ -10,20 +10,103 @@ https://github.com/dotnet/maui/issues/16332
 
 But, a way to do this is to use the `Loaded` and `UnLoaded` events. Here is a summary of when the events are invoked:
 
-Loaded:
-Kjører når:
-- Siden laster første gang (iOS og Android)
-- Siden blir navigert tilbake til (iOS)
-- Ved hot reload av siden (iOS og Android)
-- Kjører når man navigerer til en ny side, men UnLoaded kjører etterpå. Derfor ikke et stort problem med mindre du gjøre “mye greier” i Loaded. (iOS)
-Kjører ikke når:
-- Appen går fra bakgrunn til forgrunn (iOS og Android)
-- Når elementet blir synlig i en CollectionView (iOS og Android)
+**Loaded is invoked when:**
+- The page is loaded the first time. (Both platforms)
+- When the element is visible in a CollectionView. (Both platforms)
+- Hot Reloading. (Both platforms)
+- The page was navigated back to. (iOS)
+- The page is navigating to a new page (iOS)
+    - UnLoaded is invoked after.
 
-UnLoaded:
-Kjører når:
-- Siden blir navigert ut av (iOS og Android)
-- Når man navigerer til en ny side, kjørt 2x (iOS)
-- Når elementet forsvinner fra en CollectionView (iOS og Android)
-Kjører ikke når:
-- Appen går fra bakgrunnen til forgrunn (iOS og Android)
+
+**UnLoaded is invoked when:**
+- The page was navigated out of. (Both platforms)
+- Invoked 2x times when the page was navigated to a new page. (iOS)
+- When the element disappears from a CollectionView. (Both Platforms)
+
+This makes `Loaded` and `UnLoaded` events optimal to subscribe to events/add observers and to remove them.
+
+## When working with `VisualElement`
+
+When working with `VisualElements`, or more commonly `ContentView`, use the `Loaded` and `UnLoaded` events to subscribe and unsubscribe.
+
+```csharp
+public MyView()
+{
+    Loaded += Load;
+    Unloaded += UnLoad;
+}
+
+
+
+private void Load(object? sender, EventArgs e)
+{
+    //Subscribe to whatever
+}
+
+private void UnLoad(object? sender, EventArgs e)
+{
+    //Unsubsribe to whatever
+    //Clean up resources
+}
+```
+> No need to unsubscribe to `Loaded` and `UnLoaded` as these will not give you a memory leak.
+
+## When working with `Handler`
+1. Follow the "When working with `VisualElement` approach for your virtual view.
+2. Create `Connect()` and `Disconnect()` partial methods in your handler. Implement them in the platforms.
+3. Delegate `Connect()` and `Disconnect()` to the handler for `Loaded` and `UnLoaded` events. 
+
+```csharp
+public MyView()
+{
+    Loaded += Load;
+    Unloaded += UnLoad;
+}
+
+
+
+private void Load(object? sender, EventArgs e)
+{
+    if (Handler is MyViewHandler myViewHandler)
+    {
+        myViewHandler.Connect();
+    }
+}
+
+private void UnLoad(object? sender, EventArgs e)
+{
+    if (Handler is MyViewHandler myViewHandler)
+    {
+        myViewHandler.Disconnect();
+    }
+}
+```
+
+Shared handler:
+```csharp
+public partial class MyViewHandler : ContentViewHandler
+{
+    internal partial void Connect();
+    internal partial void Disconnect();
+
+}
+```
+
+Platform handler:
+```csharp
+public partial class MyViewHandler
+{
+    internal partial void Connect()
+    {
+        //Subscribe to whatever
+    }
+    
+    internal partial void Disconnect()
+    {
+        //Unsubsribe to whatever
+        //Clean up resources
+    }
+}
+```
+
