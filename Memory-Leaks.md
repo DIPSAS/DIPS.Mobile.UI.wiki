@@ -1,8 +1,11 @@
-MAUI : https://github.com/dotnet/maui/wiki/Memory-Leaks
+MAUI has shared a wiki page for information regarding memory leaks, to help you better understand memory leaks. 
+> https://github.com/dotnet/maui/wiki/Memory-Leaks
+
+To help you to release resources that will keep the pages in memory, we have provided best practices for you.
 
 # Best practices
 
-To help you to release resources that will keep the pages in memory, we have provided best practices for you.
+
 ## `Loaded` and `UnLoaded` events
 
 There is no easy way for you to release resources for views and handlers compared to pages. There is a issue in .NET MAUI that hopefully will make the developer experience easier for you: 
