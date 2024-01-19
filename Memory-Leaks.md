@@ -1,9 +1,6 @@
 MAUI has shared a wiki page for information regarding memory leaks, to help you better understand memory leaks. 
 > https://github.com/dotnet/maui/wiki/Memory-Leaks
 
-To help you to release resources that will keep the pages in memory, we have provided best practices and monitoring possibilities for you.
-
-
 # Monitoring Garbage Collection
 DIPS.Mobile.UI provides multiple ways for you to check if an object was garbage collected. An objects [finalizer](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/finalizers) will run when an objects gets collected by the garbage collector. Garbage collections happens at different times during the application lifecycle, but you can force garbage collecting. **This is recommended to only do while debugging.**
 
@@ -28,7 +25,7 @@ private void NavPageOnPopped(object? sender, NavigationEventArgs e)
 }
 ``
 
-# Best practices
+# Clean up
 ## `Loaded` and `UnLoaded` events
 
 There is no easy way for you to release resources for views and handlers compared to pages. There is a issue in .NET MAUI that hopefully will make the developer experience easier for you: 
