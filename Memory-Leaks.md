@@ -23,9 +23,10 @@ private void NavPageOnPopped(object? sender, NavigationEventArgs e)
     m_monitor.Observe(e.Page);
     m_monitor.CheckAliveness();
 }
-``
+```
 
 # Clean up
+
 ## `Loaded` and `UnLoaded` events
 
 There is no easy way for you to release resources for views and handlers compared to pages. There is a issue in .NET MAUI that hopefully will make the developer experience easier for you: 
