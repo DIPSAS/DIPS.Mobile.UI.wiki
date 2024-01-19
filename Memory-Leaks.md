@@ -1,7 +1,7 @@
 MAUI has shared a wiki page for information regarding memory leaks, to help you better understand memory leaks. 
 > https://github.com/dotnet/maui/wiki/Memory-Leaks
 
-To help you to release resources that will keep the pages in memory, we have provided best practices and monitoring posibilities for you.
+To help you to release resources that will keep the pages in memory, we have provided best practices and monitoring possibilities for you.
 
 # Best practices
 
