@@ -3,9 +3,32 @@ MAUI has shared a wiki page for information regarding memory leaks, to help you 
 
 To help you to release resources that will keep the pages in memory, we have provided best practices and monitoring possibilities for you.
 
+
+# Monitoring Garbage Collection
+DIPS.Mobile.UI provides multiple ways for you to check if an object was garbage collected. An objects [finalizer](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/finalizers) will run when an objects gets collected by the garbage collector. Garbage collections happens at different times during the application lifecycle, but you can force garbage collecting. **This is recommended to only do while debugging.**
+
+### Finalizers logging
+Both `ContentPage` and a `ViewModel` can log when its finalizer has ran. To opt-in, use the `ShouldLogWhenGarbageCollected` property.
+
+### `GarbageCollection`
+We have added a [helper class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GarbageCollection.cs) that wraps the [GC](https://learn.microsoft.com/en-us/dotnet/api/system.gc?view=net-8.0) from .NET. Use this to force collection and wait for finalizers.
+
+### `ContentPage`
+`ContentPage` can monitor garbage collection when navigated to. To opt-in, use the `ShouldGarbageCollectAndLogWhenNavigatedTo`. This will print the current Garbage Collection total memory and if you have added logging in the finalizers they should log. If they do not, they are zombies and live forever.
+
+### `GCCollectionMonitor`
+If you want to monitor a specific object when it should be garbage collected (like when an object in a page should have been destroyed), use the `GCCollectionMonitor`(https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GCCollectionMonitor.cs) class.
+
+Here is an example of when `NavigationPage` runs `Pop` and you want to monitor the previous page.
+```csharp
+private void NavPageOnPopped(object? sender, NavigationEventArgs e)
+{
+    m_monitor.Observe(e.Page);
+    m_monitor.CheckAliveness();
+}
+``
+
 # Best practices
-
-
 ## `Loaded` and `UnLoaded` events
 
 There is no easy way for you to release resources for views and handlers compared to pages. There is a issue in .NET MAUI that hopefully will make the developer experience easier for you: 
@@ -113,27 +136,4 @@ public partial class MyViewHandler
 }
 ```
 
-## Monitoring Garbage Collection
-DIPS.Mobile.UI provides multiple ways for you to check if an object was garbage collected. An objects [finalizer](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/finalizers) will run when an objects gets collected by the garbage collector. Garbage collections happens at different times during the application lifecycle, but you can force garbage collecting. **This is recommended to only do while debugging.**
-
-### Finalizers logging
-Both `ContentPage` and a `ViewModel` can log when its finalizer has ran. To opt-in, use the `ShouldLogWhenGarbageCollected` property.
-
-### `GarbageCollection`
-We have added a [helper class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GarbageCollection.cs) that wraps the [GC](https://learn.microsoft.com/en-us/dotnet/api/system.gc?view=net-8.0) from .NET. Use this to force collection and wait for finalizers.
-
-### `ContentPage`
-`ContentPage` can monitor garbage collection when navigated to. To opt-in, use the `ShouldGarbageCollectAndLogWhenNavigatedTo`. This will print the current Garbage Collection total memory and if you have added logging in the finalizers they should log. If they do not, they are zombies and live forever.
-
-### `GCCollectionMonitor`
-If you want to monitor a specific object when it should be garbage collected (like when an object in a page should have been destroyed), use the `GCCollectionMonitor`(https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GCCollectionMonitor.cs) class.
-
-Here is an example of when `NavigationPage` runs `Pop` and you want to monitor the previous page.
-```csharp
-private void NavPageOnPopped(object? sender, NavigationEventArgs e)
-{
-    m_monitor.Observe(e.Page);
-    m_monitor.CheckAliveness();
-}
-``
 
