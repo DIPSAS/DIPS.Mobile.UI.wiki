@@ -119,7 +119,7 @@ DIPS.Mobile.UI provides multiple ways for you to check if an object was garbage 
 
 ### Force collect
 
-### ([GarbageCollection](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GarbageCollection.cs))
+### [GarbageCollection](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GarbageCollection.cs)
 We have added an helper class that wraps the [GC](https://learn.microsoft.com/en-us/dotnet/api/system.gc?view=net-8.0) from .NET. Use this to force collection and wait for finalizers.
 
 Both `ContentPage` and an `ViewModel` can log when its finalizer has ran. To opt-in, use the `ShouldLogWhenGarbageCollected` property.
