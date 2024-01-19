@@ -25,7 +25,7 @@ private void NavPageOnPopped(object? sender, NavigationEventArgs e)
 }
 ```
 
-# Clean up
+# Clean up (Not verified to work 100% for all cases)
 
 ## `Loaded` and `UnLoaded` events
 
