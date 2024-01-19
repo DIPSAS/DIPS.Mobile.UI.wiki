@@ -25,11 +25,15 @@ private void NavPageOnPopped(object? sender, NavigationEventArgs e)
 }
 ```
 
-# Clean up (Not verified to work 100% for all cases)
+# Clean up
 
 ## `Loaded` and `UnLoaded` events
 
-There is no easy way for you to release resources for views and handlers compared to pages. There is a issue in .NET MAUI that hopefully will make the developer experience easier for you: 
+### `ContentPage` 
+Use `UnLoaded` to clean up memory leaks. Most commonly is to unsubscribe to events and to make sure you do not have a reference to an object that lives longer than the page.
+
+### `VisualElement` 
+There is no easy way for you to clean up for views and handlers compared to pages. There is a issue in .NET MAUI that hopefully will make the developer experience easier for you: 
 https://github.com/dotnet/maui/issues/16332
 
 But, a way to do this is to use the `Loaded` and `UnLoaded` events. Here is a summary of when the events are invoked:
