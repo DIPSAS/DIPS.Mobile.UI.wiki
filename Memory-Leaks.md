@@ -113,3 +113,27 @@ public partial class MyViewHandler
 }
 ```
 
+## Monitoring Garbage Collection
+DIPS.Mobile.UI provides multiple ways for you to check if an object was garbage collected. An objects [finalizer](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/finalizers) will run when an objects gets collected by the garbage collector. Garbage collections happens at different times during the application lifecycle, but you can force collect. This is recommended to only do while debugging.
+
+### GarbageCollection
+We have added an helper class that wraps the [GC](https://learn.microsoft.com/en-us/dotnet/api/system.gc?view=net-8.0) from .NET. Use this to collect and wait for finalizers.
+
+Both `ContentPage` and an `ViewModel` can log when its finalizer has ran. To opt-in, use the `ShouldLogWhenGarbageCollected` property.
+
+### Monitoring methods
+#### `ContentPage`
+`ContentPage` can monitor garbage collection when navigated to. To opt-in, use the `ShouldGarbageCollectAndLogWhenNavigatedTo`. This will print the current Garbage Collection total memory and if you have added logging in the finalizers they should log. If they do not, they are zombies and live forever.
+
+####  GCCollectionMonitor
+If you want to monitor a specific object when it should be garbage collected (like when an object in a page should have been destroyed), use the `GCCollectionMonitor` class.
+
+Here is an example of when `NavigationPage` runs `Pop` and you want to monitor the previous page.
+```csharp
+private void NavPageOnPopped(object? sender, NavigationEventArgs e)
+{
+    m_monitor.Observe(e.Page);
+    m_monitor.CheckAliveness();
+}
+``
+
