@@ -27,7 +27,7 @@ private void NavPageOnPopped(object? sender, NavigationEventArgs e)
 
 # Clean up
 
-## `Loaded` and `UnLoaded` events
+## `UnLoaded` events
 
 ### `ContentPage` 
 Use `UnLoaded` to clean up memory leaks. Most commonly is to unsubscribe to events and to make sure you do not have a reference to an object that lives longer than the page.
@@ -36,7 +36,9 @@ Use `UnLoaded` to clean up memory leaks. Most commonly is to unsubscribe to even
 There is no easy way for you to clean up for views and handlers compared to pages. There is a issue in .NET MAUI that hopefully will make the developer experience easier for you: 
 https://github.com/dotnet/maui/issues/16332
 
-But, a way to do this is to use the `Loaded` and `UnLoaded` events. Here is a summary of when the events are invoked:
+Due to the different times `UnLoaded` runs for the platforms, we have to mention `Loaded` as well. 
+
+Here is a summary of when the events are invoked:
 
 **Loaded is invoked when:**
 - The page is loaded the first time. (Both platforms)
@@ -52,7 +54,7 @@ But, a way to do this is to use the `Loaded` and `UnLoaded` events. Here is a su
 - Invoked 2x times when the page was navigated to a new page. (iOS)
 - When the element disappears from a CollectionView. (Both Platforms)
 
-This makes `Loaded` and `UnLoaded` events optimal to subscribe to events/add observers and to remove them.
+This makes `Loaded` and `UnLoaded` potential events to subscribe to events/add observers and to remove them. But we recommend that you test this with the monitoring and to test the view thoroughly as the events has different invocations for the platforms, which can lead to bugs.
 
 ## When working with `VisualElement`
 
