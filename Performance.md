@@ -1,6 +1,12 @@
+# Page loading
+The time it takes for your page to start reacting is essential for the performance of a mobile application. You do not want to end up with people having to wait for your pages to render while they navigate, which do feel like the application is "freezing" while navigating.
+
+## Profiling page loading
+In order for you to do profiling of your pages loading, we have added a `ShouldLogLoadingTime` property that can be used. This will log the time it took from the page was constructed to the page was loaded. This will most likely highlight the needs for "lazy loading" of views or choosing the correct component for your page. We hope it will be helpful!
+
+
 # Memory Leaks
-MAUI has shared a wiki page for information regarding memory leaks, to help you better understand memory leaks. 
-> https://github.com/dotnet/maui/wiki/Memory-Leaks
+Memory leaks are essential to get rid of for the application to perform at its best.  [MAUI has provided a Wiki page](https://github.com/dotnet/maui/wiki/Memory-Leaks) with information regarding memory leaks, to help you better understand memory leaks. In addition to this we have provided a set of helping methods in DIPS.Mobile.UI.
 
 ## Monitoring Garbage Collection
 DIPS.Mobile.UI provides multiple ways for you to check if an object was garbage collected. An objects [finalizer](https://learn.microsoft.com/en-us/dotnet/csharp/programming-guide/classes-and-structs/finalizers) will run when an objects gets collected by the garbage collector. Garbage collections happens at different times during the application lifecycle, but you can force garbage collecting. **This is recommended to only do while debugging.**
