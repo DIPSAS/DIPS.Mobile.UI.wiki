@@ -16,8 +16,15 @@ public static Microsoft.Maui.Hosting.MauiApp CreateMauiApp()
         .UseMauiApp<App>()
         .UseDIPSUI()
         ...
+
+#if DEBUG
+      ...
+      DUI.IsDebug = true;
+#endif
 }
 ```
+
+> `DUI.IsDebug = true;` is there to benefit from debugging possibilities from the library.
 
 # Label Styles
 Go to [Labels](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Labels#implementation) for implementation of styles for `Label`.
