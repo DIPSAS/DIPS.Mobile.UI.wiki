@@ -4,7 +4,7 @@ As with any application people, performance is key. When people are using a mobi
 The time it takes for your page to start reacting is essential for the performance of a mobile application. You do not want to end up with people having to wait for your pages to render while they navigate, which do feel like the application is "freezing" while navigating.
 
 ## Profiling page loading
-In order for you to do profiling of your pages loading, we have added a `ShouldLogLoadingTime` property that can be used. This will log the time it took from the page was constructed to the page was loaded. This will most likely highlight the needs for "lazy loading" of views or choosing the correct component for your page. We hope it will be helpful!
+In order for you to do profiling of your pages loading, we have added a `ShouldLogLoadingTime` property that can be used if you are using [ContentPage](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Pages/ContentPage.cs) . This will log the time it took from the page was constructed to the page was loaded. This will most likely highlight the needs for "lazy loading" of views or choosing the correct component for your page. We hope it will be helpful!
 
 
 # Memory Leaks
