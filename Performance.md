@@ -25,7 +25,7 @@ We have added [GarbageCollection](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/
 `ContentPage` can monitor garbage collection when navigated to. To opt-in, set the `ShouldGarbageCollectAndLogWhenNavigatedTo` for a page of your choice. This will print the current Garbage Collection total memory. If you have set the `ShouldLogWhenGarbageCollected` for other pages that people can navigate out of, they should log. If they do not, they are zombies and live forever.
 
 ### Shell
-`Shell` has the ability to garbage collect when a `Pop`, `PopToRoot or `Remove` has been initiated from people or programatically. This will monitor the page that people navigated to from the a page, and try to garbage collect and monitor it. It will print if was garbage collected, or not. To opt in, use the `ShouldGarbageCollectPreviousPage`.
+`Shell` has the ability to garbage collect when a `Pop`, `PopToRoot` or `Remove` has been initiated from people or programatically. This will monitor the page that people navigated to from the a page, and try to garbage collect and monitor it. It will print if was garbage collected, or not. To opt in, use the `ShouldGarbageCollectPreviousPage`.
 
 ### `GCCollectionMonitor`
 If you want to monitor a specific object when it should be garbage collected (like when an object in a page should have been destroyed), use the [`GCCollectionMonitor`](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GCCollectionMonitor.cs) class.
