@@ -1,4 +1,6 @@
-As with any application people, performance is key. When people are using a mobile application, they normally perform tasks on the go and they depend on their application to stay connected. People might start discarding a poor performing application, especially if they depend on it to help them in situations where they don't have much time to react. DIPS creates applications for the Norwegian Health Care, where the user group is people in situations like this. We want to provide some a helping hand in focusing on performance with this wiki page.   
+As with any application people, performance is key. When people are using a mobile application, they normally perform tasks on the go and they depend on their application to stay connected. People might start discarding a poor performing application, especially if they depend on it to help them in situations where they don't have much time to react. DIPS creates applications for the Norwegian Health Care, where the user group is people in situations like this. We want to provide some a helping hand in focusing on performance with this wiki page. 
+
+> All examples need needs you to set `DUI.IsDebug=true;` this should be done with by you in `MauiProgram` with an `#if DEBUG`. Please see [Getting Started](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Getting-Started#builder) for a complete example.
 
 # Page loading
 The time it takes for your page to start reacting is essential for the performance of a mobile application. You do not want to end up with people having to wait for your pages to render while they navigate, which do feel like the application is "freezing" while navigating.
@@ -19,8 +21,11 @@ Both `ContentPage` and a `ViewModel` can log when its finalizer has ran. To opt-
 ### GarbageCollection
 We have added [GarbageCollection](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GarbageCollection.cs) that wraps the [GC](https://learn.microsoft.com/en-us/dotnet/api/system.gc?view=net-8.0) from .NET. Use this to force collection and wait for finalizers.
 
-### `ContentPage`
-`ContentPage` can monitor garbage collection when navigated to. To opt-in, use the `ShouldGarbageCollectAndLogWhenNavigatedTo`. This will print the current Garbage Collection total memory and if you have added logging in the finalizers they should log. If they do not, they are zombies and live forever.
+### ContentPage
+`ContentPage` can monitor garbage collection when navigated to. To opt-in, set the `ShouldGarbageCollectAndLogWhenNavigatedTo` for a page of your choice. This will print the current Garbage Collection total memory. If you have set the `ShouldLogWhenGarbageCollected` for other pages that people can navigate out of, they should log. If they do not, they are zombies and live forever.
+
+### Shell
+`Shell` has the ability to garbage collect when a `Pop`, `PopToRoot or `Remove` has been initiated from people or programatically. This will monitor the page that people navigated to from the a page, and try to garbage collect and monitor it. It will print if was garbage collected, or not. To opt in, use the `ShouldGarbageCollectPreviousPage`.
 
 ### `GCCollectionMonitor`
 If you want to monitor a specific object when it should be garbage collected (like when an object in a page should have been destroyed), use the `GCCollectionMonitor`(https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GCCollectionMonitor.cs) class.
