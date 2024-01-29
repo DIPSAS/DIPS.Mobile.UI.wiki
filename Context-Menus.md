@@ -45,6 +45,27 @@ This mode requires people to long-tap the `Element` to show the context menu.
 </dui:Button>
 ```
 
+# Global Callbacks
+Click events on `ContextMenuItem`s can be subscribed to inside `UseDIPSUI()` in `MauiProgram.cs`:
+
+```csharp
+...
+var builder = MauiApp.CreateBuilder();
+builder
+    .UseMauiApp<App>()
+    .UseDIPSUI(options =>
+    {
+       options.SetContextMenuItemClickedCallback(OnContextMenuItemClicked);
+    });
+...
+
+private static void OnContextMenuItemClicked(ContextMenuItem item)
+{
+    Console.WriteLine($"Clicked context menu item with title {item.Title}!");
+}
+...
+```
+
 # Known Limitations
 - Context menus can not be attached to `ToolbarItems`.
 
