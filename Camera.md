@@ -1,5 +1,20 @@
 DIPS.Mobile.UI provides ways for you to use the camera of the phone with different APIs. The APIs require a `CameraPreview` which visually changes when using it with the different APIs.
 
+# Camera prerequisites
+## iOS
+Add `NSCameraUsageDescription` to your Info.plist.
+```xml
+<key>NSCameraUsageDescription</key>
+<string>This app uses the camera take pictures and scan barcodes, which is used for ..... </string>
+```
+> Make sure your description is clear and obvious as to what you are using it for. We've experienced that Apple denies uploading to App Store if this is not.
+
+## Android
+Add `android.permission.CAMERA` permission to your android manifest.
+```xml
+<uses-permission android:name="android.permission.CAMERA" />
+```
+
 # Preview the camera feed
 To start off, add a `CameraPreview` to your page and give it a `x:Name`. This lets us refer it in the code behind.
 
