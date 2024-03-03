@@ -15,7 +15,7 @@ Add `android.permission.CAMERA` permission to your android manifest.
 <uses-permission android:name="android.permission.CAMERA" />
 ```
 
-# Preview the camera feed
+# Preview the camera
 To start off, add a `CameraPreview` to your page and give it a `x:Name`. This lets us refer it in the code behind.
 
 ```xml
