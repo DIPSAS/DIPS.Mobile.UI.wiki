@@ -1,4 +1,4 @@
-DIPS.Mobile.UI provides ways for you to use the camera of the phone with different APIs. The APIs required a `CameraPreview` which visually changes when using it with the different APIs.
+DIPS.Mobile.UI provides ways for you to use the camera of the phone with different APIs. The APIs require a `CameraPreview` which visually changes when using it with the different APIs.
 
 # Preview the camera feed
 To start off, add a `CameraPreview` to your page and give it a `x:Name`. This lets us refer it in the code behind.
