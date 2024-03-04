@@ -54,3 +54,6 @@ public class Footballer
                ItemDisplayProperty="Name"
                SelectedItems="{Binding SelectedItemsFootballers, Mode=TwoWay}" />
 ```
+
+# Properties
+Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ChipGroup/ChipGroup.Properties.cs) to further customize and use it.
