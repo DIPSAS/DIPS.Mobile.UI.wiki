@@ -51,6 +51,8 @@ Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.
 # Multi Items Picker
 A multi items picker should be used by you to let people pick an multiple items from a list of items. The item picker is an in-line button with a placeholder that people tap to start picking from the items. When an item is picked, the items will be displayed as a horizontal list of items. When the max size of the parents width is reached, the items will be merged together to a single number of items.
 
+>**NB!** The `SelectedItems` property must be bound to a `List<object>`. Otherwise only the changes will only occur from ViewModel -> ChipGroup. And not both ways.
+
 ## Usage
 In this example, people can select people to send a message to. When people pick items the `SelectedItemsCommand` property will be executed with the list of items. You can also use the `SelectedItems` property to pre-set or get updates when people select items.
 ```xml
