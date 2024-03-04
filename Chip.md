@@ -25,7 +25,7 @@ There are two modes: `Single` and `Multi`. `Single` will make sure that only one
 ### Usage
 In this example we set the ItemsSource to `Footballer`. To display the `Chip`'s text, we use the property `ItemDisplayProperty` which is `Name` in this case. Also, we have bound to the `SelectedItems`, which is set to Two-Way as default. To be aware of changes to the `SelectedItems` of the `ChipGroup`, you can either do logic in the setter of the `SelectedItems` binding, or subscribe to the event: `OnSelectedItemsChanged`.
 
-**NB!** The `SelectedItems` property must be bound to a `List<object>`. Otherwise only the changes will only occur from ViewModel -> ChipGroup. And not both ways.
+>**NB!** The `SelectedItems` property must be bound to a `List<object>`. Otherwise only the changes will only occur from ViewModel -> ChipGroup. And not both ways.
 
 ```csharp
 private List<object> m_selectedItemsFootballers = new() { new Footballer(){Name = "Odegaard"},new Footballer(){Name = "Haaland"} };
