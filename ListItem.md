@@ -124,4 +124,4 @@ This is an example where the InLineContent will be displayed when both IsBusy an
 ```
 
 #### Properties
-Inspect the [LoadableListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/LoadableListItem.Properties.cs) to further customise and use it.
+Inspect the [LoadableListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/36e9e0455a47492bd440a5b6c8672188b76be481/src/library/DIPS.Mobile.UI/Components/ListItems/Extensions/LoadableListItem.Properties.cs#L13) to further customise and use it.
