@@ -108,7 +108,7 @@ We have made extensions to `ListItem` to remove boilerplate code for something t
 ```
 
 #### Properties
-Inspect the [NavigationListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/NavigationListItem.Properties.cs) to further customise and use it.
+Inspect the [NavigationListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ListItems/Extensions/NavigationListItem.Properties.cs) to further customise and use it.
 
 
 ### LoadableListItem
