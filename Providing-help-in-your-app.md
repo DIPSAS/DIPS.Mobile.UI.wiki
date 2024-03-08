@@ -20,5 +20,5 @@ To provide a tooltip, combine the `Touch` API with a `TipCommand`.
 ## Usage
 ```xml
 <dui:Image Source="{dui:Icons arrow_up_thick_line_fill}"
-           dui:Touch.Command="{dui:TipCommand Message='This means that an value is going up.'}" />
+           dui:Touch.Command="{dui:TipCommand 'This means that an value is going up.'}" />
 ```
