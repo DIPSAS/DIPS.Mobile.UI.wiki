@@ -12,3 +12,13 @@ TipService.Show("This is my amazing feature, please use it.", MyButton);
 ```
 
 > MyButton is a button in a XAML page where I want my tip to be presented with
+
+
+# Tooltip
+To provide a tooltip, combine the `Touch` API with a `TipCommand`.
+
+## Usage
+```xml
+<dui:Image Source="{dui:Icons arrow_up_thick_line_fill}"
+           dui:Touch.Command="{dui:TipCommand Message='This means that an value is going up.'}" />
+```
