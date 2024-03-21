@@ -159,17 +159,15 @@ To create a `ScrollPicker`:
 
 ```xml
 <dui:ScrollPicker Title="Title"
-                  ViewModel="{Binding ScrollPickerViewModel}" />
+                  Components="{Binding Components}" />
 ```
 
 >`Title` is Android-specific, it displays a title above the wheel(s) in its [DialogFragment](https://developer.android.com/reference/android/app/DialogFragment).
 
 
-The `ScrollPickerViewModel` is a viewmodel that the `ScrollPicker` needs to be able to display values in the wheel, which is of type `IScrollPickerViewModel` and its implementation is of the sealed class `ScrollPickerViewModel`.
-
-To feed the `ScrollPicker` the values you need it to display, the `ScrollPickerViewModel` takes in an array of `IScrollPickerComponent`. Each element of `IScrollPickerComponent` represents a `component`. The `ScrollPicker` uses the interface to display the items, and set the selected item. You have two choices here: 
-* Use the `StandardScrollPickerComponent`, which implements from `List<T>`. It will take care of everything for you.
-* Make an implementation of `IScrollPickerViewModel`. An example can be to display the years from 0 - 9999:
+To feed the `ScrollPicker` the values you need it to display, the `Components` property is used, which takes in a list of `IScrollPickerComponent`. Each element of `IScrollPickerComponent` represents a `component`. The `ScrollPicker` uses the interface to display the items, and set the selected item. You have two choices here: 
+* Use the `StandardScrollPickerComponent`, which implements from `List<T>`. It will take care of everything for you, and is able to set a pre-selected item, and callback when the selected item changes.
+* Create an implementation of `IScrollPickerViewModel` and take care of everything yourself. An example can be to display the years from 0 - 9999:
 
 ```cs
 public class YearScrollPickerComponent : IScrollPickerComponent
@@ -211,7 +209,7 @@ public Test()
     var englishFootballersScrollPickerItemsSource = new StandardScrollPickerComponent<string>(englishFootballers, englishFootballers[1]);
     var norwegianFootballerScrollPickerItemsSource = new StandardScrollPickerComponent<string>(norwegianFootballers);
 
-    FootballersScrollPickerViewModel = new ScrollPickerViewModel(englishFootballersScrollPickerItemsSource, norwegianFootballerScrollPickerItemsSource);
+    FootballerComponents = new List<IScrollPickerComponent>[englishFootballersScrollPickerItemsSource, norwegianFootballerScrollPickerItemsSource];
 }
 ```
 
@@ -220,7 +218,7 @@ Example using a custom implementation of `IScrollPickerComponent` to display one
 ```cs
     var yearsScrollPickerItemsSource = new YearScrollPickerComponent();
 
-    YearScrollPickerViewModel = new ScrollPickerViewModel(yearsScrollPickerItemsSource);
+    YearScrollPickerViewModel = new List<IScrollPickerComponent>[yearsScrollPickerItemsSource];
 ```
 
 For more examples check out [ScrollPickersSamples.xaml](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/app/Components/ComponentsSamples/Pickers/ScrollPickersSamples.xaml) and [ScrollPickerSamplesViewModel.cs](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/app/Components/ComponentsSamples/Pickers/ScrollPickerSamplesViewModel.cs).
