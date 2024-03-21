@@ -145,3 +145,82 @@ There is different ways of detecting when people select an item from the segment
 
 ## Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Pickers/SegmentedControl/SegmentedControl.Properties.cs) to further customize and use it.
+
+# Scroll Picker
+A `ScrollPicker` is a view that displays one or more wheels that the user can manipulate to select items. Use this picker when there are a lot of items instead of an `ItemPicker`. In this example the name `component` comes up. The name means a wheel, so if there are three components, there are three wheels for the user to manipulate to select items.
+
+## Implementations
+The implementations on each platform are implemented natively.
+* **iOS**: [UIPickerView](https://developer.apple.com/documentation/uikit/uipickerview)
+* **Android**: [NumberPicker](https://developer.android.com/reference/android/widget/NumberPicker)
+
+## Usage
+To create a `ScrollPicker`:
+
+```xml
+<dui:ScrollPicker Title="Title"
+                  ViewModel="{Binding ScrollPickerViewModel}" />
+```
+
+>`Title` is Android-specific, it displays a title above the wheel(s) in its [DialogFragment](https://developer.android.com/reference/android/app/DialogFragment).
+
+
+The `ScrollPickerViewModel` is a viewmodel that the `ScrollPicker` needs to be able to display values in the wheel, which is of type `IScrollPickerViewModel` and its implementation is of the sealed class `ScrollPickerViewModel`.
+
+To feed the `ScrollPicker` the values you need it to display, the `ScrollPickerViewModel` takes in an array of `IScrollPickerComponent`. Each element of `IScrollPickerComponent` represents a `component`. The `ScrollPicker` uses the interface to display the items, and set the selected item. You have two choices here: 
+* Use the `StandardScrollPickerComponent`, which implements from `List<T>`. It will take care of everything for you.
+* Make an implementation of `IScrollPickerViewModel`. An example can be to display the years from 0 - 9999:
+
+```cs
+public class YearScrollPickerComponent : IScrollPickerComponent
+{
+    private const int StartYear = 0;
+    private const int EndYear = 9999;
+
+    public void SetSelectedItem(int index)
+    {
+        SelectedItem = index;
+    }
+
+    public int GetItemsCount()
+    {
+        return EndYear - StartYear + 1;
+    }
+
+    public int GetSelectedItemIndex()
+    {
+        return SelectedItem - StartYear;
+    }
+
+    public string GetItemText(int index)
+    {
+        return (StartYear + index).ToString();
+    }
+
+    public int SelectedItem { get; private set; } = DateTime.Now.Year;
+}
+```
+
+Example using `StandardScrollPickerComponent` to display two wheels:
+```cs
+public Test()
+{
+    var englishFootballers = new List<string> { "Foden", "Kane", "Rashford" };
+    var norwegianFootballers = new List<string> { "Haaland", "Odegaard", "Sørloth" };
+
+    var englishFootballersScrollPickerItemsSource = new StandardScrollPickerComponent<string>(englishFootballers, englishFootballers[1]);
+    var norwegianFootballerScrollPickerItemsSource = new StandardScrollPickerComponent<string>(norwegianFootballers);
+
+    FootballersScrollPickerViewModel = new ScrollPickerViewModel(englishFootballersScrollPickerItemsSource, norwegianFootballerScrollPickerItemsSource);
+}
+```
+
+Example using a custom implementation of `IScrollPickerComponent` to display one wheel:
+
+```cs
+    var yearsScrollPickerItemsSource = new YearScrollPickerComponent();
+
+    YearScrollPickerViewModel = new ScrollPickerViewModel(yearsScrollPickerItemsSource);
+```
+
+For more examples check out [ScrollPickersSamples.xaml](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/app/Components/ComponentsSamples/Pickers/ScrollPickersSamples.xaml) and [ScrollPickerSamplesViewModel.cs](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/app/Components/ComponentsSamples/Pickers/ScrollPickerSamplesViewModel.cs).
