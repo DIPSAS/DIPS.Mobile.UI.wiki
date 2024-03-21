@@ -206,19 +206,19 @@ public Test()
     var englishFootballers = new List<string> { "Foden", "Kane", "Rashford" };
     var norwegianFootballers = new List<string> { "Haaland", "Odegaard", "Sørloth" };
 
-    var englishFootballersScrollPickerItemsSource = new StandardScrollPickerComponent<string>(englishFootballers, englishFootballers[1]);
-    var norwegianFootballerScrollPickerItemsSource = new StandardScrollPickerComponent<string>(norwegianFootballers);
+    var englishFootballersComponent = new StandardScrollPickerComponent<string>(englishFootballers, englishFootballers[1]);
+    var norwegianFootballersComponent = new StandardScrollPickerComponent<string>(norwegianFootballers);
 
-    FootballerComponents = new List<IScrollPickerComponent>[englishFootballersScrollPickerItemsSource, norwegianFootballerScrollPickerItemsSource];
+    Components = [englishFootballersComponent, norwegianFootballersComponent];
 }
 ```
 
 Example using a custom implementation of `IScrollPickerComponent` to display one wheel:
 
 ```cs
-    var yearsScrollPickerItemsSource = new YearScrollPickerComponent();
+    var yearsComponent = new YearScrollPickerComponent();
 
-    YearScrollPickerViewModel = new List<IScrollPickerComponent>[yearsScrollPickerItemsSource];
+    Components = [yearsComponent];
 ```
 
 For more examples check out [ScrollPickersSamples.xaml](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/app/Components/ComponentsSamples/Pickers/ScrollPickersSamples.xaml) and [ScrollPickerSamplesViewModel.cs](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/app/Components/ComponentsSamples/Pickers/ScrollPickerSamplesViewModel.cs).
