@@ -147,7 +147,7 @@ There is different ways of detecting when people select an item from the segment
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Pickers/SegmentedControl/SegmentedControl.Properties.cs) to further customize and use it.
 
 # Scroll Picker
-A `ScrollPicker` is a view that displays one or more wheels that the user can manipulate to select items. Use this picker when there are a lot of items instead of an `ItemPicker`. In this example the name `component` comes up. The name means a wheel, so if there are three components, there are three wheels for the user to manipulate to select items.
+A `ScrollPicker` is a view that displays one or more wheels that the user can manipulate to select items. Use this picker when there are a lot of items instead of an `ItemPicker`. In this example the name `Component` comes up. The name means a wheel, so if there are three components, there are three wheels for the user to manipulate to select items.
 
 ## Implementations
 The implementations on each platform are implemented natively.
@@ -165,7 +165,7 @@ To create a `ScrollPicker`:
 >`Title` is Android-specific, it displays a title above the wheel(s) in its [DialogFragment](https://developer.android.com/reference/android/app/DialogFragment).
 
 
-To feed the `ScrollPicker` the values you need it to display, the `Components` property is used, which takes in a list of `IScrollPickerComponent`. Each element of `IScrollPickerComponent` represents a `component`. The `ScrollPicker` uses the interface to display the items, and set the selected item. You have two choices here: 
+To feed the `ScrollPicker` the values you need it to display, the `Components` property is used, which takes in a list of `IScrollPickerComponent`. Each element of `IScrollPickerComponent` represents a `Component`. The `ScrollPicker` uses the interface to display the items, and set the selected item. You have two choices here: 
 * Use the `StandardScrollPickerComponent`, which implements from `List<T>`. It will take care of everything for you, and is able to set a pre-selected item, and callback when the selected item changes.
 * Create an implementation of `IScrollPickerViewModel` and take care of everything yourself. An example can be to display the years from 0 - 9999:
 
