@@ -27,6 +27,8 @@ In this example we set the ItemsSource to `Footballer`. To display the `Chip`'s 
 
 >**NB!** The `SelectedItems` property must be bound to a `List<object>`. Otherwise only the changes will only occur from ViewModel -> ChipGroup. And not both ways.
 
+>**NB!** To clear the `SelectedItems` always use an empty `List<object>` and not set the `SelectedItems` to `null`.
+
 ```csharp
 private List<object> m_selectedItemsFootballers = new() { new Footballer(){Name = "Odegaard"},new Footballer(){Name = "Haaland"} };
 
