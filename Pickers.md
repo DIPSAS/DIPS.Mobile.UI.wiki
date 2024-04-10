@@ -165,32 +165,32 @@ To create a `ScrollPicker`:
 >`Title` is Android-specific, it displays a title above the wheel(s) in its [DialogFragment](https://developer.android.com/reference/android/app/DialogFragment).
 
 
-To feed the `ScrollPicker` the values you need it to display, the `Components` property is used, which takes in a list of `IScrollPickerComponent`. Each element of `IScrollPickerComponent` represents a `Component`. The `ScrollPicker` uses the interface to display the items, and set the selected item. You have two choices here: 
-* Use the `StandardScrollPickerComponent`, which implements from `List<T>`. It will take care of everything for you, and is able to set a pre-selected item, and callback when the selected item changes.
-* Create an implementation of `IScrollPickerViewModel` and take care of everything yourself. An example can be to display the years from 0 - 9999:
+To feed the `ScrollPicker` the values you need it to display, the `Components` property is used, which takes in a list of `IScrollPickerComponent`. Each element of `IScrollPickerComponent` represents a `Component`. The `ScrollPicker` uses the interface to display the items, and set the selected item. We have made a `BaseScrollPickerComponent` so that the implementation requires less boilerplate. You have two choices here: 
+* Use the `StandardScrollPickerComponent`, which takes in a `List<T>`. It will take care of everything for you, and is able to set a pre-selected item, and callback when the selected item changes.
+* Create an implementation of `BaseScrollPickerComponent` and take care of everything yourself. An example can be to display the years from 0 - 9999:
 
 ```cs
-public class YearScrollPickerComponent : IScrollPickerComponent
+public class YearScrollPickerComponent : BaseScrollPickerComponent
 {
     private const int StartYear = 0;
     private const int EndYear = 9999;
 
-    public void SetSelectedItem(int index)
+    public override void SetSelectedItem(int index)
     {
         SelectedItem = index;
     }
 
-    public int GetItemsCount()
+    public override int GetItemsCount()
     {
         return EndYear - StartYear + 1;
     }
 
-    public int GetSelectedItemIndex()
+    public override int GetSelectedItemIndex()
     {
         return SelectedItem - StartYear;
     }
 
-    public string GetItemText(int index)
+    public override string GetItemText(int index)
     {
         return (StartYear + index).ToString();
     }
@@ -219,6 +219,18 @@ Example using a custom implementation of `IScrollPickerComponent` to display one
     var yearsComponent = new YearScrollPickerComponent();
 
     Components = [yearsComponent];
+```
+
+To update the `SelectedItem` without requiring the consumers' tap, you can call the `SetSelectedItem` function and for the UI to update you must call `InvalidateData`:
+
+```cs
+public void SetSelectedItemToIndexZero()
+{
+    var englishFootballersComponent = Components[0];
+
+    englishFootballersComponent[0].SetSelectedItem(0);
+    englishFootballersComponent[0].InvalidateData();
+}
 ```
 
 For more examples check out [ScrollPickersSamples.xaml](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/app/Components/ComponentsSamples/Pickers/ScrollPickersSamples.xaml) and [ScrollPickerSamplesViewModel.cs](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/app/Components/ComponentsSamples/Pickers/ScrollPickerSamplesViewModel.cs).
