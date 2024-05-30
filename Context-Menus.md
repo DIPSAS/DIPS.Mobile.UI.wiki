@@ -65,9 +65,27 @@ private static void OnContextMenuItemClicked(ContextMenuItem item)
 }
 ...
 ```
+# Attaching a Context Menu to a ToolbarItem
+To attach a Context Menu to a `ToolbarItem` we have created a `ContextMenuToolbarItem`, which has a `ContextMenu` property. 
 
-# Known Limitations
-- Context menus can not be attached to `ToolbarItems`.
+## Usage
+```cs
+<dui:ContentPage.ToolbarItems>
+    <dui:ContextMenuToolbarItem Text="Tap">
+        <dui:ContextMenuToolbarItem.ContextMenu>
+            <dui:ContextMenu Title="Context menu">
+                <dui:ContextMenuItem Title="Item 1" />
+            </dui:ContextMenu>
+        </dui:ContextMenuToolbarItem.ContextMenu>
+    </dui:ContextMenuToolbarItem>
+</dui:ContentPage.ToolbarItems>
+```
+
+> **NB!** Attaching a Context Menu on a `ToolbarItem` is only supported when the Application is run on `Shell`.
+
+## Known Limitations
+* Long-Pressed Mode are not supported (yet) on ToolbarItems
+
 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ContextMenus/ContextMenu.Properties.cs) to further customize and use it.

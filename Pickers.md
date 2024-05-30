@@ -166,7 +166,7 @@ To create a `ScrollPicker`:
 
 
 To feed the `ScrollPicker` the values you need it to display, the `Components` property is used, which takes in a list of `IScrollPickerComponent`. Each element of `IScrollPickerComponent` represents a `Component`. The `ScrollPicker` uses the interface to display the items, and set the selected item. We have made a `BaseScrollPickerComponent` so that the implementation requires less boilerplate. You have two choices here: 
-* Use the `StandardScrollPickerComponent`, which takes in a `List<T>`. It will take care of everything for you, and is able to set a pre-selected item, and callback when the selected item changes.
+* Use the `StandardScrollPickerComponent`, which takes in a `List<T>`. It will take care of everything for you, and is able to set a pre-selected item, and callback when the selected index changes.
 * Create an implementation of `BaseScrollPickerComponent` and take care of everything yourself. An example can be to display the years from 0 - 9999:
 
 ```cs
@@ -175,27 +175,30 @@ public class YearScrollPickerComponent : BaseScrollPickerComponent
     private const int StartYear = 0;
     private const int EndYear = 9999;
 
-    public override void SetSelectedItem(int index)
-    {
-        SelectedItem = index;
-    }
-
     public override int GetItemsCount()
     {
         return EndYear - StartYear + 1;
     }
 
-    public override int GetSelectedItemIndex()
+    protected override int GetDefaultIndex()
     {
-        return SelectedItem - StartYear;
+        return DateTime.Now.Year - 1;
     }
 
-    public override string GetItemText(int index)
+    protected override bool ShouldBeNullable()
+    {
+        return true;
+    }
+
+    protected override bool ShouldDefaultValueOnlyBeSetOnOpen()
+    {
+        return false;
+    }
+
+    public override string GetTextAtIndex(int index)
     {
         return (StartYear + index).ToString();
     }
-
-    public int SelectedItem { get; private set; } = DateTime.Now.Year;
 }
 ```
 
@@ -206,7 +209,7 @@ public Test()
     var englishFootballers = new List<string> { "Foden", "Kane", "Rashford" };
     var norwegianFootballers = new List<string> { "Haaland", "Odegaard", "Sørloth" };
 
-    var englishFootballersComponent = new StandardScrollPickerComponent<string>(englishFootballers, englishFootballers[1]);
+    var englishFootballersComponent = new StandardScrollPickerComponent<string>(englishFootballers, 1);
     var norwegianFootballersComponent = new StandardScrollPickerComponent<string>(norwegianFootballers);
 
     Components = [englishFootballersComponent, norwegianFootballersComponent];
