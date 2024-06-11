@@ -40,3 +40,44 @@ In the following example a _Regular_ dialog is presented with title, description
 
 ## API
 Inspect the [DialogService class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Alerting/Dialog/DialogService.cs) to examine how it is used.
+
+
+# AlertView
+Alerts can be used when you need to display information in line of your apps page to people. There are different types of styles:
+- Information
+- Warning
+- Success
+- Error
+
+You need to provide a good title along with a description.
+
+> You can optionally display a left / right button that people can tap.
+
+# Usage
+
+```xml
+
+<dui:AlertView Title="Informing title"
+            Description="This is a description that will provide you with information."
+            Style="{dui:Styles Alert=Information}"
+            LeftButtonText="{Binding ButtonText}"
+            LeftButtonCommand="{Binding Command}"
+            LeftButtonCommandParameter="Here's the info!"
+            />
+
+...
+<dui:AlertView Title="Something went wrong"
+            Description="Something terribly wrong happened."
+            Style="{dui:Styles Alert=Error}" />
+
+
+...
+<dui:AlertView Title="We warn you"
+            Description="Dont do it...okay do it. No, dont!"
+            Style="{dui:Styles Alert=Warning}" />
+
+...
+<dui:AlertView Title="Yey"
+            Description="Good job! You did it!"
+            Style="{dui:Styles Alert=Success}" />
+```
