@@ -1,3 +1,5 @@
+Notifying people when you have information that (might) be relevant is important. Leaving people clueless can lead be very confusing and frustrating. We provide different APIs or views that you can use to make sure people are happy. 
+
 # System Message
 A system message is a message that is displayed at the top of the screen.
 
