@@ -49,8 +49,6 @@ We have made an automatic resolving of memory leak tooling. This can be enabled 
 });
 ```
 
-> Shell must be used for this to work
-
 This is based off of AdamEssenmachers's [MemoryToolkit.Maui](https://github.com/AdamEssenmacher/MemoryToolkit.Maui), and it tries to resolve the memory leaks automatically, without you ever having to do anything! However, if this does not resolve your memory leak problems you should clean up your views manually.
 
 There is also the possibility to append the automatic memory resolving:
