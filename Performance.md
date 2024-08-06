@@ -25,7 +25,7 @@ We have added [GarbageCollection](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/
 `ContentPage` can monitor garbage collection when navigated to. To opt-in, set the `ShouldGarbageCollectAndLogWhenNavigatedTo` for a page of your choice. This will print the current Garbage Collection total memory. If you have set the `ShouldLogWhenGarbageCollected` for other pages that people can navigate out of, they should log. If they do not, they are zombies and live forever.
 
 ### Shell
-`Shell` has the ability to garbage collect when a `Pop`, `PopToRoot`, `Remove` or `ShellItemChanged` has been initiated from people or programatically. This will monitor the page that people navigated to from the a page, and try to garbage collect and monitor it. It will print if was garbage collected, or not. To opt in, use the `ShouldGarbageCollectPreviousPage`.
+`Shell` has the ability to garbage collect when a `Pop`, `PopToRoot`, `Remove` or `ShellItemChanged` has been initiated from people or programatically. This will monitor the page that people navigated to from the page, and try to garbage collect and monitor it. It will print if was garbage collected, or not. To opt in, use the `ShouldGarbageCollectPreviousPage`.
 
 ### GCCollectionMonitor
 If you want to monitor a specific object when it should be garbage collected (like when an object in a page should have been destroyed), use the [`GCCollectionMonitor`](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/MemoryManagement/GCCollectionMonitor.cs) class.
@@ -34,12 +34,36 @@ Here is an example of when `NavigationPage` runs `Pop` and you want to monitor t
 ```csharp
 private void NavPageOnPopped(object? sender, NavigationEventArgs e)
 {
-    m_monitor.Observe(e.Page);
-    m_monitor.CheckAliveness();
+    m_monitor.ObserveContent(e.Page);
+    m_monitor.CheckIfMonitoredObjectsAreStillAlive();
 }
 ```
 
 ## Clean up
+We have made an automatic resolving of memory leak tooling. This can be enabled in your `MauiProgram.cs`:
+
+```csharp
+.UseDIPSUI(options =>
+{
+options.EnableAutomaticMemoryLeakResolving();
+});
+```
+
+This is based off of AdamEssenmachers's [MemoryToolkit.Maui](https://github.com/AdamEssenmacher/MemoryToolkit.Maui), and it tries to resolve the memory leaks automatically, without you ever having to do anything! However, if this does not resolve your memory leak problems you should clean up your views manually.
+
+There is also the possibility to append the automatic memory resolving:
+
+```csharp
+options.EnableAutomaticMemoryLeakResolving(monitorTarget =>
+{
+    if(monitorTarget is VirtualListView virtualListView)
+    {
+        virtualListView.GlobalHeader = null;
+    }    
+});
+```
+
+> The automatic resolving of memory leak-tooling only works if you are using `Shell`.
 
 To clean up your views, you need to subscribe to events from the framework that will let you do that. This section describes the possibilities of using `UnLoaded` events.
 
