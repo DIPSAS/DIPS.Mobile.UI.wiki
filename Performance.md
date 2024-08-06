@@ -45,7 +45,7 @@ We have made an automatic resolving of memory leak tooling. This can be enabled 
 ```csharp
 .UseDIPSUI(options =>
 {
-options.EnableAutomaticMemoryLeakResolving();
+    options.EnableAutomaticMemoryLeakResolving();
 });
 ```
 
