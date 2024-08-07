@@ -68,7 +68,7 @@ options.EnableAutomaticMemoryLeakResolving(monitorTarget =>
 To clean up your views, you need to subscribe to events from the framework that will let you do that. This section describes the possibilities of using `UnLoaded` events.
 
 ## Tips and tricks
-
+The tips and tricks described in this chapter presumes you are using automatic memory leak clean up mentioned in []()
 ### Page and their view model
 If you need to reference your page in your view model, like using a listener pattern, make sure to remove the reference when the page disappears. An alternative approach is to use `WeakReference`.
 
