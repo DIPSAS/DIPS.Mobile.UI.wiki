@@ -68,11 +68,10 @@ options.EnableAutomaticMemoryLeakResolving(monitorTarget =>
 To clean up your views, you need to subscribe to events from the framework that will let you do that. This section describes the possibilities of using `UnLoaded` events.
 
 ## Tips and tricks
-The tips and tricks described in this chapter presumes you are using automatic memory leak clean up mentioned in []()
+The tips and tricks described in this chapter presumes you are using [automatic memory leak clean up](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Performance#automatic-clean-up).
+
 ### Page and their view model
 If you need to reference your page in your view model, like using a listener pattern, make sure to remove the reference when the page disappears. An alternative approach is to use `WeakReference`.
 
-```csharp
-
-```
-
+### Events
+Make sure to unsubscribe to events. Typically events you subscribe to from objects that lives longer than your page has to be unsubscribed!
