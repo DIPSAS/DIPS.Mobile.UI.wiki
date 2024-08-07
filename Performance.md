@@ -39,7 +39,7 @@ private void NavPageOnPopped(object? sender, NavigationEventArgs e)
 }
 ```
 
-## Clean up
+## Automatic clean up
 We have made an automatic resolving of memory leak tooling. This can be enabled in your `MauiProgram.cs`:
 
 ```csharp
@@ -67,114 +67,12 @@ options.EnableAutomaticMemoryLeakResolving(monitorTarget =>
 
 To clean up your views, you need to subscribe to events from the framework that will let you do that. This section describes the possibilities of using `UnLoaded` events.
 
-### ContentPage
-Use `UnLoaded` to clean up memory leaks. Most commonly is to unsubscribe to events and to make sure you do not have a reference to an object that lives longer than the page.
+## Tips and tricks
 
-### VisualElement
-There is no easy way for you to clean up for views and handlers compared to pages. There is a issue in .NET MAUI that hopefully will make the developer experience easier for you: 
-https://github.com/dotnet/maui/issues/16332
-
-Due to the different times `UnLoaded` runs for the platforms, we have to mention `Loaded` as well. 
-
-Here is a summary of when the events are invoked:
-
-**Loaded is invoked when:**
-- The page is loaded the first time. (Both platforms)
-- When the element is visible in a CollectionView. (Both platforms)
-- Hot Reloading. (Both platforms)
-- The page was navigated back to. (iOS)
-- The page is navigating to a new page (iOS)
-    - UnLoaded is invoked after.
-
-
-**UnLoaded is invoked when:**
-- The page was navigated out of. (Both platforms)
-- Invoked 2x times when the page was navigated to a new page. (iOS)
-- When the element disappears from a CollectionView. (Both Platforms)
-
-This makes `Loaded` and `UnLoaded` potential events to subscribe to events/add observers and to remove them. But we recommend that you test this with the monitoring and to test the view thoroughly as the events has different invocations for the platforms, which can lead to bugs.
-
-### When working with VisualElement
-
-When working with `VisualElements`, or more commonly `ContentView`, use the `Loaded` and `UnLoaded` events to subscribe and unsubscribe.
+### Page and their view model
+If you need to reference your page in your view model, like using a listener pattern, make sure to remove the reference when the page disappears. An alternative approach is to use `WeakReference`.
 
 ```csharp
-public MyView()
-{
-    Loaded += Load;
-    Unloaded += UnLoad;
-}
 
-
-
-private void Load(object? sender, EventArgs e)
-{
-    //Subscribe to whatever
-}
-
-private void UnLoad(object? sender, EventArgs e)
-{
-    //Unsubsribe to whatever
-    //Clean up resources
-}
-```
-> No need to unsubscribe to `Loaded` and `UnLoaded` as these will not give you a memory leak.
-
-### When working with `Handler`
-1. Follow the "When working with `VisualElement` approach for your virtual view.
-2. Create `Connect()` and `Disconnect()` partial methods in your handler. Implement them in the platforms.
-3. Delegate `Connect()` and `Disconnect()` to the handler for `Loaded` and `UnLoaded` events. 
-
-```csharp
-public MyView()
-{
-    Loaded += Load;
-    Unloaded += UnLoad;
-}
-
-
-
-private void Load(object? sender, EventArgs e)
-{
-    if (Handler is MyViewHandler myViewHandler)
-    {
-        myViewHandler.Connect();
-    }
-}
-
-private void UnLoad(object? sender, EventArgs e)
-{
-    if (Handler is MyViewHandler myViewHandler)
-    {
-        myViewHandler.Disconnect();
-    }
-}
-```
-
-Shared handler:
-```csharp
-public partial class MyViewHandler : ContentViewHandler
-{
-    internal partial void Connect();
-    internal partial void Disconnect();
-
-}
-```
-
-Platform handler:
-```csharp
-public partial class MyViewHandler
-{
-    internal partial void Connect()
-    {
-        //Subscribe to whatever
-    }
-    
-    internal partial void Disconnect()
-    {
-        //Unsubsribe to whatever
-        //Clean up resources
-    }
-}
 ```
 
