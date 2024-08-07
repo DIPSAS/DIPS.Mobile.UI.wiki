@@ -74,4 +74,8 @@ The tips and tricks described in this chapter presumes you are using [automatic 
 If you need to reference your page in your view model, like using a listener pattern, make sure to remove the reference when the page disappears. An alternative approach is to use `WeakReference`.
 
 ### Events
-Make sure to unsubscribe to events. Typically events you subscribe to from objects that lives longer than your page has to be unsubscribed!
+Make sure to unsubscribe to events. Typically events you subscribe to on objects that lives longer than your page/BindingContext/object has to be unsubscribed! Find a suitable disposing method and unsubscribe from it.
+
+### Footer,Header,EmptyView
+There might be memory leaks by using `Footer`, `Header` or `EmptyView` for ie. `CollectionView`.
+To prevent the leaks, use the `Template` version. The `DataTemplate` you create will inherit the BindingContext of the CollectionView, but you can override this by setting the non-template property to the desired BindingContext. [See the official MAUI wiki](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/collectionview/layout?view=net-maui-8.0#display-a-templated-header-and-footer).
