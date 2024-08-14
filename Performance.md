@@ -79,3 +79,6 @@ Make sure to unsubscribe to events. Typically events you subscribe to on objects
 ### Footer,Header,EmptyView
 There might be memory leaks by using `Footer`, `Header` or `EmptyView` for ie. `CollectionView`.
 To prevent the leaks, use the `Template` version. The `DataTemplate` you create will inherit the BindingContext of the CollectionView, but you can override this by setting the non-template property to the desired BindingContext. [See the official MAUI wiki](https://learn.microsoft.com/en-us/dotnet/maui/user-interface/controls/collectionview/layout?view=net-maui-8.0#display-a-templated-header-and-footer).
+
+> Keep in mind that the tooling will always tell you that singletons has memory leaks.  
+
