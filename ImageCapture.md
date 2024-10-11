@@ -20,8 +20,6 @@ Next, initialize the `ImageCapture` component and a list to store the captured i
 private readonly List<CapturedImage> m_images;
 private readonly ImageCapture m_imageCapture;
 
-public static Size CameraResolution = new(3060, 4080);
-
 public ImageCaptureSample()
 {
     InitializeComponent();
@@ -40,7 +38,6 @@ To start capturing images, call the `StartImageCapture` method on the `ImageCapt
 ```csharp
 private async Task StartImageCapture()
 {
-    ToggleCamera(true);
     await m_imageCapture.Start(CameraPreview, OnImageCaptured, OnCameraFailed,
         settings =>
         {
@@ -67,7 +64,7 @@ private async void OnImageCaptured(CapturedImage capturedImage)
 
 ### Handling Camera Failures
 
-If the camera fails, the `OnCameraFailed` method is called to display an error message:
+If the camera fails, the `OnCameraFailed` method is called, here you can for instance display an error message:
 
 ```csharp
 private void OnCameraFailed(CameraException e)
@@ -78,7 +75,7 @@ private void OnCameraFailed(CameraException e)
 
 ### Closing the Camera
 
-The `Close` method stops the camera. The stopping of the camera is handled when the `Cancel` button is tapped or when an image is captured. However, if you are not using the automatic memory leak tooling of ours, you need to stop the camera yourself when the user is navigating away from the page:
+The `Close` method stops the camera. The stopping of the camera is handled when the `Cancel` button is tapped or when an image is captured. However, if you are not using our automatic memory leak tooling, you need to stop the camera yourself when the user is navigating away from the page:
 
 ```csharp
 protected override void OnDisappearing()
@@ -86,5 +83,3 @@ protected override void OnDisappearing()
     m_imageCapture.Stop();
 }
 ```
-
-For more information on the `ImageCapture` component, refer to the [ImageCapture documentation](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/ImageCapture).
