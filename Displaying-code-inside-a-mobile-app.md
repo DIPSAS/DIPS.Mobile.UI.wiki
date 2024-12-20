@@ -12,7 +12,7 @@ To display code for people, use the `<CodeViewer/>`. This will display a web vie
 <dui:CodeViewer Code="{Binding MyJson}" Language="json" />
 ```
 
-This is JSON example, but you can use any of the supported languages of highlight.js that does not require a additional package.
+> This is JSON example, but you can use any of the supported languages of highlight.js that does not require a additional package.
 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/SyntaxHighlighting/Json/JsonViewer.Properties.cs) to further customize and use it.
