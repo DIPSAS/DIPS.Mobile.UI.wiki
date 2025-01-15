@@ -69,7 +69,7 @@ private static void OnContextMenuItemClicked(ContextMenuItem item)
 To attach a Context Menu to a `ToolbarItem` we have created a `ContextMenuToolbarItem`, which has a `ContextMenu` property. 
 
 ## Usage
-```cs
+```xml
 <dui:ContentPage.ToolbarItems>
     <dui:ContextMenuToolbarItem Text="Tap">
         <dui:ContextMenuToolbarItem.ContextMenu>
