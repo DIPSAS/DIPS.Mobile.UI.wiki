@@ -34,7 +34,7 @@ Simply by adding `dui:Layout.AutoHideLastDivider="True"` property to a `Collecti
     <dui:CollectionView.ItemTemplate>
         <DataTemplate>
             <BoxView HeightRequest="20" BackgroundColor="Red" />       
-             <Divider /> 
+            <Divider /> 
         </DataTemplate>
     </dui:CollectionView.ItemTemplate>
 
@@ -56,7 +56,7 @@ or
     <BindableLayout.ItemTemplate>
         <DataTemplate>
             <BoxView HeightRequest="20" BackgroundColor="Red" />       
-             <Divider /> 
+            <Divider /> 
         </DataTemplate>
     </BindableLayout.ItemTemplate>
 
