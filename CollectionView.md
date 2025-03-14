@@ -23,14 +23,16 @@ In our CollectionView this setting is enabled by default. To turn off this behav
 ## Corner Radius on first and last element
 In many designs, lists often have a corner radius applied to the first and last elements. To reduce boilerplate code and ensure that only the first and last elements have a corner radius, this feature is built directly into `dui:CollectionView` and is enabled by default. For instructions on how to disable this feature, refer to the [Corner Radius](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/CornerRadius#collectionview) documentation.
 
-**NB: Will only work if the list is vertical.**
+> **NB: Will only work if the list is vertical.**
 
 ## Hiding the last divider
-In some designs, it might be desirable to hide the last divider in a list to create a cleaner look. We have made a global property to reduce the boilerplate code to achieve this. Head on over to [Divider - Tips and tricks](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Divider#Tipsandtricks)
+In certain designs, hiding the last divider in a list can create a cleaner appearance. To simplify this, we have introduced a global property. For more details, visit [Divider - Tips and tricks](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Divider#tips-and-tricks).
 
-```xml
-<dui:CollectionView HideLastDivider="True" />
+```xaml
+<dui:CollectionView dui:Layout.AutoHideLastDivider="True" />
 ```
+
+> **NB: Will only work if the list is vertical.**
 
 ## Padding
 We have added padding property to our `CollectionView`, which has a default Horizontal padding. 
