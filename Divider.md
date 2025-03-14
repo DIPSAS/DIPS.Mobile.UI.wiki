@@ -33,8 +33,7 @@ Simply by adding `dui:Layout.AutoHideLastDivider="True"` property to a `Collecti
 
     <dui:CollectionView.ItemTemplate>
         <DataTemplate>
-            <BoxView HeightRequest="20"
-             BackgroundColor="Red" />       
+            <BoxView HeightRequest="20" BackgroundColor="Red" />       
              <Divider /> 
         </DataTemplate>
     </dui:CollectionView.ItemTemplate>
@@ -46,7 +45,7 @@ Simply by adding `dui:Layout.AutoHideLastDivider="True"` property to a `Collecti
 
 > Only vertical `CollectionView` is supported
 
-> If you are using a `ListItem`, set `HasBottomDivider` to true
+> If you are using a `ListItem` in the `ItemTemplate`, set `HasBottomDivider` to true
 
 or 
 
@@ -57,7 +56,7 @@ or
     <BindableLayout.ItemTemplate>
         <DataTemplate>
             <BoxView HeightRequest="20"
-             BackgroundColor="Red" />       
+            BackgroundColor="Red" />       
              <Divider /> 
         </DataTemplate>
     </BindableLayout.ItemTemplate>
