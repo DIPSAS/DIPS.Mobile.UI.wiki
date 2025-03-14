@@ -55,8 +55,7 @@ or
 
     <BindableLayout.ItemTemplate>
         <DataTemplate>
-            <BoxView HeightRequest="20"
-            BackgroundColor="Red" />       
+            <BoxView HeightRequest="20" BackgroundColor="Red" />       
              <Divider /> 
         </DataTemplate>
     </BindableLayout.ItemTemplate>
