@@ -19,6 +19,15 @@ In our CollectionView this setting is enabled by default. To turn off this behav
 ```xml
 <dui:CollectionView HasAdditionalSpaceAtTheEnd="False" />
 ```
+## Losing focus on Input fields if the list is scrolled
+
+We have implemented a property to ensure that input views lose focus when the list is scrolled. By losing focus on scroll, it prevents the keyboard hiding the CollectionView's items.
+
+To enable this feature, set the `RemoveFocusOnScroll` property to true:
+
+```xml
+<dui:CollectionView RemoveFocusOnScroll="True" />
+```
 
 ## Corner Radius on first and last element
 In many designs, lists often have a corner radius applied to the first and last elements. To reduce boilerplate code and ensure that only the first and last elements have a corner radius, this feature is built directly into `dui:CollectionView` and is enabled by default. For instructions on how to disable this feature, refer to the [Corner Radius](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/CornerRadius#collectionview) documentation.
