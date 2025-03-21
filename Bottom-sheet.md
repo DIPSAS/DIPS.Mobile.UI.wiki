@@ -146,7 +146,7 @@ To disable the container command, you can bind the `IsTitleAndBackButtonContaine
 ## BottombarButtons
 The bottom sheet supports `BottombarButtons`, which can be used similarly to `ToolbarItems` in a regular page. These buttons are displayed floating at the bottom of the sheet. The buttons are displayed horizontally.
 
-```xaml
+```xml
 <dui:BottomSheet>
     <dui:BottomSheet.BottombarButtons>
 
@@ -161,7 +161,7 @@ The bottom sheet supports `BottombarButtons`, which can be used similarly to `To
     </dui:BottomSheet.BottombarButtons>
 </dui:BottomSheet>
 ```
-> Most likely you will want to set `VerticalOptions="End"`, otherwise the Buttons will fill out its vertical height to the container.
+> Most likely you will want to set `VerticalOptions="End"` on the buttons, otherwise the they will fill out its vertical height to the container.
 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/BottomSheets/BottomSheet.Properties.cs) to further customise and use it.
