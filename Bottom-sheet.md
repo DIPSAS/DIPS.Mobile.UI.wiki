@@ -76,7 +76,6 @@ The default close button in the header closes the bottom sheet by default. Howev
 
 > An `Action` as `CommandParameter` is passed to the `Command` from the BottomSheet, allowing you to invoke it to close the bottom sheet programmatically after performing your custom logic.
 
-*XAML:*
 ```xml
 <dui:BottomSheet Title="The title">
     
@@ -86,7 +85,6 @@ The default close button in the header closes the bottom sheet by default. Howev
 </dui:BottomSheet>
 ```
 
-*C#:*
 ```csharp
 public ICommand MyCloseCommand => new Command<Action>(async closeBottomSheet =>
 {
