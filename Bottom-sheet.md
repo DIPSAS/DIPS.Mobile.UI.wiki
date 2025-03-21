@@ -65,7 +65,6 @@ This allows you to control the behavior of the back button and decide whether to
 
 > An `Action` as `CommandParameter` is passed to the `Command` from the BottomSheet, allowing you to invoke it to close the bottom sheet programmatically after performing your custom logic.
 
-
 ## Header
 The bottom sheet comes with a default header that includes a close button. You can set the title of the bottom sheet by using the `Title` property, which will be displayed in the header. Additionally, the header can include a back button if needed.
 
@@ -143,6 +142,26 @@ To disable the container command, you can bind the `IsTitleAndBackButtonContaine
     </dui:BottomSheet.BottomSheetHeaderBehavior>
 </dui:BottomSheet>
 ```
+
+## BottombarButtons
+The bottom sheet supports `BottombarButtons`, which can be used similarly to `ToolbarItems` in a regular page. These buttons are displayed floating at the bottom of the sheet. The buttons are displayed horizontally.
+
+```xaml
+<dui:BottomSheet>
+    <dui:BottomSheet.BottombarButtons>
+
+        <dui:Button Text="Ghost Large"
+                    Style="{dui:Styles Button=GhostLarge}"
+                    VerticalOptions="End"/>
+
+        <dui:Button Text="Primary Large"
+                    HorizontalOptions="Fill"
+                    VerticalOptions="End" />
+
+    </dui:BottomSheet.BottombarButtons>
+</dui:BottomSheet>
+```
+> Most likely you will want to set `VerticalOptions="End"`, otherwise the Buttons will fill out its vertical height to the container.
 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/BottomSheets/BottomSheet.Properties.cs) to further customise and use it.
