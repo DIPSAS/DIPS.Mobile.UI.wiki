@@ -28,6 +28,10 @@ public class Controller : AmplitudeViewController
 }
 ```
 
+```xml
+<dui:AmplitudeView Controller="{Binding Controller}" />
+```
+
 The `GetNextAmplitude` function expects a normalized float value between `0` and `1`, where `0` corresponds to the minimum amplitude (minimum height) and `1` corresponds to the maximum amplitude (maximum height). It is your responsibility to ensure that the amplitude values are appropriately scaled to fit within this range.
 
 ## Running state
