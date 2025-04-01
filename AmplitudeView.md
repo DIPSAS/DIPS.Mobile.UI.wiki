@@ -1,5 +1,3 @@
-# AmplitudeView
-
 The `AmplitudeView` is a versatile component designed for visualizing audio input, such as capturing audio from a microphone. It provides a dynamic representation of audio amplitude in real-time, making it ideal for applications requiring audio visualization.
 
 ## Features
