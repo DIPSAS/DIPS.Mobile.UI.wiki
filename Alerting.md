@@ -55,7 +55,7 @@ You need to provide a good title along with a description.
 
 > You can optionally display a left / right button that people can tap.
 
-# Usage
+## Usage
 
 ```xml
 
@@ -83,3 +83,9 @@ You need to provide a good title along with a description.
             Description="Good job! You did it!"
             Style="{dui:Styles Alert=Success}" />
 ```
+
+## Button Alignment
+The `ButtonAlignment` property allows you to determine how the buttons should align on the `AlertView`:
+- `Inline` - The buttons will align to the top right of the view, wrapping the title and description.
+- `Underlying` - The buttons will align underneath the title and description.
+- `Auto` - The mode will be determined automatically. If the buttons can fit in-line without wrapping the title or description, `Inline` will be used. Otherwise, `Underlying` will be used.
