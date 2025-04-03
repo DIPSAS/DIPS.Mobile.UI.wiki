@@ -89,3 +89,5 @@ The `ButtonAlignment` property allows you to determine how the buttons should al
 - `Inline` - The buttons will align to the top right of the view, wrapping the title and description.
 - `Underlying` - The buttons will align underneath the title and description.
 - `Auto` - The mode will be determined automatically. If the buttons can fit in-line without wrapping the title or description, `Inline` will be used. Otherwise, `Underlying` will be used.
+
+>The default value for `ButtonAlignment` is `Auto`.
