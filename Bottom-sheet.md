@@ -30,6 +30,20 @@ Or by XAML:
             Command="{dui:OpenBottomSheetCommand {x:Type sheets: MyBottomSheet}}" />
 ```
 
+## Features
+- **Customizable Position**: Adjust the starting position of the bottom sheet.
+- **Interactive Close**: Control whether users can swipe to close the sheet.
+- **Header and Buttons**: Includes a default header and support for bottom bar buttons.
+
+## Use Cases
+- Display additional options or actions without leaving the current context.
+- Provide modal-like functionality for focused user interactions.
+
+## Configuration
+- **Position**: Set to `Fit` for size-based positioning.
+- **IsInteractiveCloseable**: Enable or disable swipe-to-close functionality.
+- **Header Behavior**: Customize the header with commands and visibility options.
+
 ## Change start position.
 The bottom sheets default position is half of the screen, this can be controlled by setting the `Position` property. To make it position using its size, set the `Position` property to `Fit`.
 

@@ -1,4 +1,4 @@
-# Animation Attached Property
+# Animation API
 We have created an attached bindable property that you can use on any `VisualElement`.
 
 ## Supported Animations
