@@ -60,7 +60,7 @@ We have added padding property to our `CollectionView`, which has a default Hori
 We have introduced a property that allows you to bind an element that should collapse when the `CollectionView` is scrolled. This feature provides customization options for the collapse behavior, including:
 
 - **Collapse Trigger**: Specify when the element should start collapsing.
-- **Fade Behavior**: Define when the element should start fading and when it should be completely faded out.
+- **Fade Behavior**: Define if and when the element should start fading and when it should be completely faded out.
 - **Input Transparency**: Control the input transparency of the element during the collapse process.
 
 To use this feature, bind the element to the `CollapsibleElement` property and configure the desired behavior:
@@ -74,8 +74,6 @@ To use this feature, bind the element to the `CollapsibleElement` property and c
                                                 FadeOutThreshold="0.5"/>
 </dui:CollectionView.CollapsableElement>
 ```
-
-For further customization, refer to the [Collapsible Element documentation](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/CollapsibleElement).
 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Lists/CollectionView/CollectionView.Properties.cs) to further customize and use it.
