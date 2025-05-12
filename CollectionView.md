@@ -68,9 +68,10 @@ To use this feature, bind the element to the `CollapsibleElement` property and c
 ```xml
 <dui:CollectionView.CollapsableElement>
     <dui:CollapsableElement Element="{Binding Source={x:Reference ContainerGrid}, x:DataType={x:Type Grid}}"
-                            InputTransparentOnCollapse="True" 
-                            FadeOutThreshold="0.5"
-                            OffsetThreshold="100" />
+                                                InputTransparentOnCollapse="True" 
+                                                OffsetThreshold="100"
+                                                ShouldFadeOut="True"
+                                                FadeOutThreshold="0.5"/>
 </dui:CollectionView.CollapsableElement>
 ```
 
