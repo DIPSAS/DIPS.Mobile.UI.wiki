@@ -86,6 +86,25 @@ In this example, people can select people to send a message to. When people pick
 ## Customise each item
 This can be done the exact same way as with [ItemPicker](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Pickers#customise-each-item).
 
+## Resetting selected items
+You can set the `ResetBehaviour` property on the `MultiItemsPicker` to allow people to reset their selected items. This will display a button which will by default clear all selected items when pressed. The `ResetBehaviour.Command` property can optionally be set to override how the list should be reset. This is for example useful if the picker should have a default selection.
+
+```xml
+<dui:MultiItemsPicker ItemsSource="{Binding Items}"
+                      SelectedItems="{Binding SelectedItems}">
+    <dui:MultiItemsPicker.ResetBehaviour>
+        <dui:ResetBehaviour Command="{Binding ResetCommand}"/>
+    </dui:MultiItemsPicker.ResetBehaviour>
+</dui:MultiItemsPicker>
+```
+
+```csharp
+
+ResetCommand = new Command(() => SelectedItems = /* Insert default selected item here */);
+
+```
+
+
 ## Add a footer
 This can be done the exact same way as with [ItemPicker](https://github.com/DIPSAS/DIPS.Mobile.UI/wiki/Pickers#add-a-item).
 
