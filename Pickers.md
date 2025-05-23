@@ -100,7 +100,8 @@ You can set the `ResetBehaviour` property on the `MultiItemsPicker` to allow peo
 
 ```csharp
 
-ResetCommand = new Command(() => SelectedItems = /* Insert default selected item here */);
+// Example for setting default values on reset.
+ResetCommand = new Command(() => SelectedItems = /* Initialize a list of default selections here */);
 
 ```
 
