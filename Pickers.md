@@ -43,6 +43,39 @@ This is achieved by using `ControlTemplate` and `TemplateBinding`. Template bind
 - `Item` - Your object in the list of items to pick from. The items is the ones you set in `ItemPicker.ItemsSource`.
 - `IsSelected` - A boolean property that determines if people have selected your object or not. Use this to customise your view so people know that the item is selected or not.
 
+## Sizing
+The `ItemPicker` supports two sizes: `Small` (default) and `Large`. When set to `Large`, the picker will expand to take up the full horizontal width and display an icon on the right side.
+
+To set the size, use the `Size` property:
+
+```xml
+<dui:ItemPicker Title="Person"
+                Size="Large"
+                ItemsSource="{Binding People}"
+                SelectedItem="{Binding PickedPerson}"
+                ItemDisplayProperty="DisplayName"/>
+```
+
+Use the `Large` size when you want the picker to be more prominent or to match the width of other large input controls.
+
+## AdditionalContextMenuItem
+You can add an additional context menu item to the picker using the `AdditionalContextMenuItem` property. This is useful if you want to provide an action in the context menu that is not a selectable item (for example, to add a new item or trigger a custom command).
+
+```xml
+<dui:ItemPicker Title="Person"
+                Mode="ContextMenu"
+                ItemsSource="{Binding People}"
+                SelectedItem="{Binding PickedPerson}"
+                ItemDisplayProperty="DisplayName">
+    <dui:ItemPicker.AdditionalContextMenuItem>
+        <dui:ContextMenuItem Text="Add new person"
+                             Command="{Binding AddPersonCommand}" />
+    </dui:ItemPicker.AdditionalContextMenuItem>
+</dui:ItemPicker>
+```
+
+The additional context menu item will appear at the bottom of the context menu and can execute a command or action when tapped. Note that this item is not selectable as a picker value.
+
 ## Add a footer
 You can add a footer to the selection list by setting the `FooterTemplate` property on the `BottomSheetPickerConfiguration`.
 
