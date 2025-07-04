@@ -7,7 +7,7 @@ A `TabView` is a top tab layout (or TabView at the top) is a UI pattern where ta
 iOS does not have a fulfilling concept of `Tabs`, their component have limitations and cannot be used multiple times in the same page, thus, this is implemented using a custom component Tab.
 
 # Usage
-In the following example, a TabView is used to display multiple tabs, each represented by a TabItem. Each TabItem has a Title and an optional Counter to display how many elements are present in the tab. The TabView also have following properties that can be set by the consumer: SelectedTextColor, DefaultTextColor, SelectedTextStyle and DefaultTextStyle. ContentViews or similar elements can be tied to specific tabs through the public property SelectedTabIndex, as shown in the example.
+In the following example, a TabView is used to display multiple tabs, each represented by a TabItem. Each TabItem has a Title and an optional Counter to display how many elements are present in the tab. The TabView also have following properties that can be set by the consumer: SelectedTextColor, DefaultTextColor, SelectedTextStyle and DefaultTextStyle. ContentViews or similar elements can be tied to specific tabs through the public property SelectedTabIndex, as shown in the example. The EventHandler SetSelectedTabIndex can also be used for this purpose. Finally, the property CanSwitchTab can be set to decide if a tabindex can be switched to.
 ```xml
 <dui:VerticalStackLayout>
     <dui:TabView x:Name="TabViewSample">
