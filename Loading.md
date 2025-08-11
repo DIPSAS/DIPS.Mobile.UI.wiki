@@ -24,5 +24,29 @@ Once the `IsBusy` property is set to `true`, the skeleton view will replace the 
 Inspect the [SkeletonView properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Loading/Skeleton/SkeletonView.Properties.cs) and [SkeletonShape properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Loading/Skeleton/SkeletonShape.cs) to further customise and use it.
 
 
+# LoadingOverlay
+A `LoadingOverlay` is a component that displays a semi-transparent overlay with a loading indicator on top of existing content. It is useful when you want to indicate that a specific part of your application is busy loading data, without blocking the entire UI. The overlay prevents user interaction with the underlying content until the loading is complete, providing a clear visual cue that an operation is in progress.
 
+### Properties
 
+The `LoadingOverlay` component exposes several properties to customize its appearance and behavior:
+
+- `Text`: Sets the loading message displayed in the overlay. For example, `Text="Loading documents..."` will show a custom loading message.
+- `ContentColor`: Defines the color of the loading indicator and text. For example, `ContentColor="Black"` sets the content color to black.
+- `OverlayColor`: Sets the background color of the overlay. For example, `OverlayColor="White"` makes the overlay background white.
+- `ContentFadeOutValue`: Controls the opacity of the underlying content when the overlay is active. A value of `0` will fully fade out the content, while higher values make it more visible.
+
+These properties allow you to tailor the `LoadingOverlay` to fit your application's design and user experience requirements.
+
+## Usage
+
+```xml
+<dui:LoadingOverlay IsBusy="{Binding IsBusy}">
+    <dui:Label Text="This content will be overlaid while loading." />
+</dui:LoadingOverlay>
+```
+
+When the `IsBusy` property is set to `true`, the `LoadingOverlay` will appear above the content, showing a loading spinner and blocking interaction. Once loading is finished and `IsBusy` is set to `false`, the overlay disappears and the user can interact with the content again.
+
+## Properties
+You can customize the appearance and behavior of the `LoadingOverlay` by inspecting the [LoadingOverlay properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Loading/LoadingOverlay/LoadingOverlay.Properties.cs).
