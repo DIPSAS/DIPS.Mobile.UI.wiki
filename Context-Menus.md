@@ -86,6 +86,39 @@ To attach a Context Menu to a `ToolbarItem` we have created a `ContextMenuToolba
 ## Known Limitations
 * Long-Pressed Mode are not supported (yet) on ToolbarItems
 
+## ContextMenu BindingContext Issue
+In MAUI, off-tree objects like ContextMenu cannot reliably use BindingContext="{Binding ...}" in XAML, because the binding is evaluated immediately at creation, when the BindingContext is null. It does not re-evaluate when the parent view’s BindingContext is later set.
+
+**Does NOT work**
+```xml
+<Grid WidthRequest="100" HeightRequest="100"
+      BackgroundColor="Red"
+      dui:ContextMenuEffect.Mode="LongPressed">
+    <dui:ContextMenuEffect.Menu>
+        <dui:ContextMenu BindingContext="{Binding ContextMenuViewModel}">
+            <dui:ContextMenuItem Title="{Binding Name}" />
+        </dui:ContextMenu>
+    </dui:ContextMenuEffect.Menu>
+</Grid>
+```
+> ContextMenuViewModel is never resolved because the menu is off-tree and its BindingContext is null when created.
+
+**Works with new property**
+```xml
+<Grid WidthRequest="100" HeightRequest="100"
+      BackgroundColor="Red"
+      dui:ContextMenuEffect.Mode="LongPressed"
+      dui:ContextMenuEffect.MenuBindingContext="{Binding ContextMenuViewModel}">
+    <dui:ContextMenuEffect.Menu>
+        <dui:ContextMenu>
+            <dui:ContextMenuItem Title="{Binding Name}" />
+        </dui:ContextMenu>
+    </dui:ContextMenuEffect.Menu>
+</Grid>
+```
+> MenuBindingContext is set in code by the library when the menu is attached.
+
+All child bindings Title="{Binding Name}" now evaluates correctly.
 
 # Properties
 Inspect the [components properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/ContextMenus/ContextMenu.Properties.cs) to further customize and use it.
