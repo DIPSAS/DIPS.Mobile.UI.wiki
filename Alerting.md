@@ -51,7 +51,7 @@ Alerts can be used when you need to display information in line of your apps pag
 - Success
 - Error
 
-You need to provide a good title along with a description.
+You need to provide a good title along with an optional description.
 
 > You can optionally display a left / right button that people can tap.
 
@@ -64,8 +64,7 @@ You need to provide a good title along with a description.
             Style="{dui:Styles Alert=Information}"
             LeftButtonText="{Binding ButtonText}"
             LeftButtonCommand="{Binding Command}"
-            LeftButtonCommandParameter="Here's the info!"
-            />
+            LeftButtonCommandParameter="Here's the info!" />
 
 ...
 <dui:AlertView Title="Something went wrong"
@@ -84,10 +83,54 @@ You need to provide a good title along with a description.
             Style="{dui:Styles Alert=Success}" />
 ```
 
-## Button Alignment
-The `ButtonAlignment` property allows you to determine how the buttons should align on the `AlertView`:
-- `Inline` - The buttons will align to the top right of the view, wrapping the title and description.
-- `Underlying` - The buttons will align underneath the title and description.
-- `Auto` - The mode will be determined automatically. If the buttons can fit in-line without wrapping the title or description, `Inline` will be used. Otherwise, `Underlying` will be used.
+## Title Truncation
+When only a title is set (no description), the maximum number of lines for the title depends on the `TitleTruncationMode` property:
 
->The default value for `ButtonAlignment` is `Auto`.
+```xml
+<dui:AlertView Title="A very long title that might need to be truncated"
+               TitleTruncationMode="Aggressive" />
+```
+
+The `TitleTruncationMode` can be set to:
+- **Aggressive**: Title is limited to 1 line
+- **Moderate**: Title can span up to 2 lines
+
+## Large vs Small AlertView
+The AlertView has two different layout modes depending on whether a description is provided:
+
+### Small AlertView (Title only)
+- Maximum 1-2 lines for title (based on `TitleTruncationMode`)
+- Icon is centered vertically with the text
+- Buttons appear inline with the content (If there is space, otherwise underlying)
+
+### Large AlertView (Title + Description)
+- Maximum 4 lines total for all text content
+- Icon is positioned at the top-left
+- Buttons are always positioned below the text content
+
+```xml
+<!-- Small AlertView -->
+<dui:AlertView Title="Short alert"
+               Style="{dui:Styles Alert=Information}" />
+
+<!-- Large AlertView -->
+<dui:AlertView Title="Detailed alert"
+               Description="This creates a large AlertView with different layout behavior."
+               Style="{dui:Styles Alert=Information}" />
+```
+
+## Text Truncation and Expansion
+When text content exceeds the maximum line limits, the AlertView will display a "...more" indicator. Users can tap on the truncated text to view the complete content in a bottomsheet.
+
+This behavior applies to:
+- Title text when it exceeds the `TitleTruncationMode` limits in Small AlertView
+- Combined title and description text when it exceeds 4 lines in Large AlertView
+
+```xml
+<dui:AlertView Title="This is a very long title that will be truncated and show a more indicator"
+               Description="Along with a description that makes the total content exceed the 4-line limit, triggering the truncation behavior."
+               Style="{dui:Styles Alert=Information}" />
+```
+
+## API
+Inspect the [AlertView properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Alerting/Alert/AlertView.Properties.cs) to examine how it is used.
