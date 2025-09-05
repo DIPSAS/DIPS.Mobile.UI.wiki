@@ -35,3 +35,33 @@ builder.ConfigureFonts(fonts =>
 });
 ```
 >**NB:** It is important that the aliases are exactly `Header`, `UI` and `Body`. 
+
+# Custom Truncation Text
+
+You can set custom truncation text by using `CustomTruncationLabel`. Use the `TruncatedText` property to display custom text, such as "... more", at the end of the label when the content is truncated.
+
+```xml
+<dui:CustomTruncationLabel 
+    Text="This is a long text that will be truncated."
+    TruncatedText="... more" />
+```
+
+## Checking Truncation State
+
+The `CustomTruncationLabel` provides the ability to check if the text is currently truncated, allowing you to implement conditional logic based on the truncation state.
+
+```xml
+<dui:CustomTruncationLabel 
+    x:Name="MyLabel"
+    Text="This is a long text that will be truncated."
+    TruncatedText="... more" />
+```
+
+```csharp
+// Check if the label text is truncated
+if (MyLabel.IsTruncated)
+{
+    // Implement logic when text is truncated
+    // e.g., show expand button, change styling, etc.
+}
+```
