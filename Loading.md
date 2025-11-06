@@ -50,3 +50,46 @@ When the `IsBusy` property is set to `true`, the `LoadingOverlay` will appear ab
 
 ## Properties
 You can customize the appearance and behavior of the `LoadingOverlay` by inspecting the [LoadingOverlay properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Loading/LoadingOverlay/LoadingOverlay.Properties.cs).
+
+
+# DelayedView
+A `DelayedView` is a component that delays rendering its content for a set amount of time, showing an activity indicator in the meantime. This is particularly useful to workaround UI freezes when navigating to heavy pages or loading complex layouts. By deferring the rendering of expensive content, the UI remains responsive and provides immediate feedback to the user.
+
+The component displays a centered activity indicator while waiting, then replaces it with your actual content once the delay has elapsed. This improves the perceived performance of your application by keeping the UI thread responsive during navigation and initial page setup.
+
+## Usage
+
+```xml
+<dui:DelayedView SecondsUntilRender="0.6">
+    <dui:DelayedView.ItemTemplate>
+        <DataTemplate>
+            <VerticalStackLayout>
+                <dui:Label Text="Heavy Content" />
+                <CollectionView ItemsSource="{Binding LargeDataSet}">
+                    <!-- Complex item template -->
+                </CollectionView>
+            </VerticalStackLayout>
+        </DataTemplate>
+    </dui:DelayedView.ItemTemplate>
+</dui:DelayedView>
+```
+
+The content defined in the `ItemTemplate` will be rendered after the specified delay (default is 0.6 seconds). During the delay, an `ActivityIndicator` is shown to provide visual feedback that content is loading.
+
+### Recommended Delay Values
+
+Based on testing, the following delay values provide the best user experience:
+
+- **iOS - Normal page navigation**: 0.1 seconds
+- **Android - Normal page navigation**: 0.5 seconds (minimum)
+- **iOS & Android - Modal navigation**: 0.6 seconds
+
+These values help balance between keeping the UI responsive and providing enough time for the page to initialize without freezing.
+
+## Properties
+
+- `ItemTemplate` (DataTemplate): The template used to render the view after the delay. This is a required property.
+- `SecondsUntilRender` (float): How many seconds to wait until rendering the view. Default value is 0.6 seconds. See recommended values above for different scenarios.
+- `OnRendered` (EventHandler): An event that is invoked when the view has been rendered, allowing you to perform additional actions once the content is visible.
+
+You can further customize and explore the component by inspecting the [DelayedView properties class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Components/Loading/DelayedView/DelayedView.Properties.cs).
