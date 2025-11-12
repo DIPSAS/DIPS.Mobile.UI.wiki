@@ -328,7 +328,6 @@ This approach is convenient when you have dynamic content or don't want to manua
 - ⚠️ **Always set `SemanticProperties.Description`** when using `Touch.Command` on non-button elements
 - The Touch effect monitors for changes to `SemanticProperties.Description` and updates accessibility traits automatically
 - Remember that setting `Description` on a parent excludes children from accessibility (see [Description behavior](#critical-behavior-description-automatically-excludes-children))
-- This was a breaking change in v54.0.0 - the deprecated `Touch.AccessibilityContentDescription` property was removed
 
 ---
 
