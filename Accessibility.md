@@ -238,6 +238,98 @@ Without this mode, screen readers would require **5 separate swipe gestures** to
 
 12. **Understand the Description behavior:** Always remember that `SemanticProperties.Description` automatically excludes children from accessibility navigation. Don't set it on parents with interactive children (buttons, text fields, etc.).
 
+13. **Always set Description with Touch.Command:** When using the `Touch` effect to make elements interactive, always set `SemanticProperties.Description` so screen readers announce the element as a "Button". See details in [Touch Effect Accessibility](#touch-effect-accessibility) below.
+
+---
+
+## Touch Effect Accessibility
+
+When using the `Touch` effect (from [Touch](Touch.md)) to make elements interactive, proper accessibility support is critical. The Touch effect automatically enhances accessibility when `SemanticProperties.Description` is set.
+
+### How it works
+
+When you set `SemanticProperties.Description` on an element with `Touch.Command`, the Touch effect automatically configures the native platform accessibility traits:
+
+- **iOS:** Appends `UIAccessibilityTrait.Button` to the element's accessibility traits
+- **Android:** Sets the accessibility class name to `"android.widget.Button"`
+
+This ensures screen readers (VoiceOver/TalkBack) announce the element as a "Button", providing clear feedback about its interactive nature.
+
+### Example without accessibility (❌ Bad):
+
+```xml
+<Grid dui:Touch.Command="{Binding SelectPatientCommand}">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    
+    <VerticalStackLayout>
+        <Label Text="John Doe" />
+        <Label Text="Born: 1980-05-15" />
+    </VerticalStackLayout>
+    
+    <Label Grid.Column="1" Text="→" />
+</Grid>
+```
+
+**Problem:** Screen reader users won't know this element is tappable. They'll hear each label separately without any indication it's an interactive button.
+
+### Example with accessibility (✅ Good):
+
+```xml
+<Grid dui:Touch.Command="{Binding SelectPatientCommand}"
+      SemanticProperties.Description="Select patient John Doe, Born 1980-05-15">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    
+    <VerticalStackLayout>
+        <Label Text="John Doe" />
+        <Label Text="Born: 1980-05-15" />
+    </VerticalStackLayout>
+    
+    <Label Grid.Column="1" Text="→" />
+</Grid>
+```
+
+**Result:** Screen readers will announce: *"Select patient John Doe, Born 1980-05-15, Button"* - users know it's interactive!
+
+**Note:** Remember that setting `SemanticProperties.Description` on the Grid excludes the child Labels from accessibility (see [Description behavior](#critical-behavior-description-automatically-excludes-children)).
+
+### Alternative using GroupChildren mode (✅ Also Good):
+
+If you want to automatically combine the text from children without manually writing the description:
+
+```xml
+<Grid dui:Touch.Command="{Binding SelectPatientCommand}"
+      dui:Accessibility.Mode="GroupChildren">
+    <Grid.ColumnDefinitions>
+        <ColumnDefinition Width="*" />
+        <ColumnDefinition Width="Auto" />
+    </Grid.ColumnDefinitions>
+    
+    <VerticalStackLayout>
+        <Label Text="John Doe" />
+        <Label Text="Born: 1980-05-15" />
+    </VerticalStackLayout>
+    
+    <Label Grid.Column="1" Text="→" />
+</Grid>
+```
+
+**Result:** The `GroupChildren` mode automatically collects text from all Labels and sets `SemanticProperties.Description` to *"John Doe, Born: 1980-05-15, →"*. The Touch effect then adds the Button trait, so screen readers announce: *"John Doe, Born: 1980-05-15, →, Button"*
+
+This approach is convenient when you have dynamic content or don't want to manually maintain the description text. See [GroupChildren Mode](#groupchildren-mode) for more details.
+
+### Important notes:
+
+- ⚠️ **Always set `SemanticProperties.Description`** when using `Touch.Command` on non-button elements
+- The Touch effect monitors for changes to `SemanticProperties.Description` and updates accessibility traits automatically
+- Remember that setting `Description` on a parent excludes children from accessibility (see [Description behavior](#critical-behavior-description-automatically-excludes-children))
+- This was a breaking change in v54.0.0 - the deprecated `Touch.AccessibilityContentDescription` property was removed
+
 ---
 
 ## Enabling Screen Readers

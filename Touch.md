@@ -14,5 +14,8 @@ The following example makes the `Border` tappable, the `TestCommand` will be fir
 <Border dui:Touch.Command="{Binding TestCommand}" />
 ```
 
+## Accessibility
+⚠️ **Important:** When using `Touch.Command`, you should also set `SemanticProperties.Description` for proper accessibility support. See [Accessibility - Touch Effect](Accessibility.md#touch-effect-accessibility) for details.
+
 # Properties
 Inspect the [Touch Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/main/src/library/DIPS.Mobile.UI/Effects/Touch/Touch.Properties.cs) to further customize and use it.
