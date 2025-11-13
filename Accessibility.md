@@ -40,36 +40,85 @@ Image image = new Image { Source = "dotnet_bot.png" };
 SemanticProperties.SetDescription(image, "Cute dot net bot waving hi to you!");
 ```
 
-#### ⚠️ Critical behavior: Description automatically excludes children!
+#### ⚠️ Critical behavior: Description excludes children - with platform differences!
 
-**When you set `SemanticProperties.Description` on a parent element that has children, all child elements are automatically excluded from the accessibility tree.** Screen readers will only announce the custom description you provide, and users won't be able to navigate to individual children.
+**When you set `SemanticProperties.Description` on a parent element that has children, the behavior differs between platforms:**
 
-This is the native behavior on both iOS and Android, and developers need to be aware of this when setting descriptions!
+**iOS (VoiceOver):**
+- **All child elements are excluded** from the accessibility tree
+- Screen readers only announce the parent's custom description
+- Users cannot navigate to any children, including interactive elements
+
+**Android (TalkBack):**
+- **Non-interactive child elements (Label, Image, etc.) are excluded** from the accessibility tree
+- **Interactive child elements (Button, Entry, Switch, etc.) remain accessible**
+- Users can still navigate to buttons and other interactive controls within the parent
+
+This is native platform behavior and developers need to be aware of these differences!
 
 ##### Example showing this behavior:
 
 ```xml
-<!-- Without Description: Each label is individually accessible -->
-<VerticalStackLayout>
+<!-- Without Description: Each element is individually accessible -->
+<Grid>
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    
     <Label Text="John Doe" />
-    <Label Text="Born: 1980-05-15" />
-    <Label Text="+47 123 45 678" />
-</VerticalStackLayout>
-<!-- Result: 3 separate swipe gestures required -->
+    <Label Text="Born: 1980-05-15" Grid.Row="1" />
+    <Button Text="Call" Grid.Row="2" Command="{Binding CallCommand}" />
+</Grid>
+<!-- Result iOS: 3 swipe gestures (2 labels + 1 button) -->
+<!-- Result Android: 3 swipe gestures (2 labels + 1 button) -->
 
-<!-- With Description: Children are automatically excluded -->
-<VerticalStackLayout SemanticProperties.Description="John Doe, Born: 1980-05-15, Phone: +47 123 45 678">
+<!-- With Description: Platform differences appear -->
+<Grid SemanticProperties.Description="John Doe, Born: 1980-05-15">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    
     <Label Text="John Doe" />
-    <Label Text="Born: 1980-05-15" />
-    <Label Text="+47 123 45 678" />
-</VerticalStackLayout>
-<!-- Result: Only 1 swipe gesture, reads the custom description -->
+    <Label Text="Born: 1980-05-15" Grid.Row="1" />
+    <Button Text="Call" Grid.Row="2" Command="{Binding CallCommand}" />
+</Grid>
+<!-- Result iOS: 1 swipe gesture (parent description only, button excluded) -->
+<!-- Result Android: 2 swipe gestures (parent description + button, labels excluded) -->
 ```
+
+##### Platform differences with Touch effect:
+
+When combining `SemanticProperties.Description` with `dui:Touch.Command`:
+
+```xml
+<Grid dui:Touch.Command="{Binding AddItemCommand}"
+      SemanticProperties.Description="Add new item card">
+    <Grid.RowDefinitions>
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+        <RowDefinition Height="Auto" />
+    </Grid.RowDefinitions>
+    
+    <Label Text="Title" />
+    <Label Text="Subtitle" Grid.Row="1" />
+    <Button Text="Details" Grid.Row="2" Command="{Binding DetailsCommand}" />
+</Grid>
+<!-- Result iOS: 1 swipe gesture (parent as button, all children excluded) -->
+<!-- Result Android: 2 swipe gestures (parent as button + Details button, labels excluded) -->
+```
+
+**Key insight:** On iOS, setting `Description` on a parent excludes ALL children. On Android, it excludes non-interactive children (Labels, Images) but interactive elements (Buttons, Entries, Switches) remain accessible.
 
 #### Important notes:
 - **Avoid** setting `Description` on a `Label`. This will stop the `Text` property being spoken by the screen reader. The visual text should ideally match the text read aloud.
 - **Avoid** setting `Description` on an `Entry` or `Editor` on Android. This will stop TalkBack actions from functioning. Instead, use the `Placeholder` property or the `Hint` attached property.
-- **Be aware** that setting `Description` on a parent with children will automatically exclude all children from accessibility navigation. This is useful for grouping information but can be problematic if you have interactive elements as children.
+- **Be aware** of platform differences: On iOS, children are completely excluded when you set Description on a parent. On Android, non-interactive children (Labels, Images) are excluded but interactive elements (Buttons, Entries) remain accessible.
+- **If you have interactive children on iOS** and need them accessible, either don't set Description on the parent, or use a different approach for grouping information.
+- **For consistent cross-platform behavior** where you want to exclude all children on both platforms, use `AutomationProperties.ExcludedWithChildren="true"` instead.
 
 ---
 
@@ -153,6 +202,8 @@ DIPS.Mobile.UI provides helpful attached properties that simplify common accessi
 
 The `Accessibility.Mode` attached property with the `GroupChildren` value simplifies grouping related information for screen readers. **This implementation uses MAUI's `SemanticProperties.Description` under the hood** to automatically group child elements - leveraging the native behavior where setting a description excludes children from the accessibility tree.
 
+**Platform behavior:** On iOS, all children are excluded. On Android, non-interactive children (Labels) are excluded but interactive elements (Buttons, Entries) remain accessible. See [Description behavior](#critical-behavior-description-excludes-children---with-platform-differences) for details.
+
 #### When to use:
 - Multiple child labels or text elements that form a single logical piece of information (e.g., address blocks, contact information, patient cards, product details)
 - Read-only informational displays where all content should be announced together
@@ -196,13 +247,13 @@ Without this mode, screen readers would require **5 separate swipe gestures** to
 2. Collects any existing `SemanticProperties.Description` values from descendants
 3. Combines all text with commas: `"Text1, Text2, Text3"`
 4. Sets the combined text as `SemanticProperties.Description` on the parent
-5. Because `Description` is set, **children are automatically excluded** by the native platform behavior
+5. Because `Description` is set, **non-interactive children are excluded** by the native platform behavior (all children on iOS, non-interactive children on Android)
 
 #### Technical notes:
 - **This mode does not track runtime changes** - it collects text once when the layout is rendered
 - If text in child labels changes after rendering, the accessibility description won't update
 - If you add/remove children dynamically, the description won't reflect those changes
-- The implementation relies on the native platform behavior where `SemanticProperties.Description` excludes children
+- The implementation relies on the native platform behavior where `SemanticProperties.Description` excludes children (platform-specific: all children on iOS, non-interactive children on Android)
 
 ### Accessibility.Trait - Button and Selection States
 
@@ -479,7 +530,7 @@ This approach is convenient when you have dynamic content or don't want to manua
 
 - ⚠️ **Always set `SemanticProperties.Description`** when using `Touch.Command` on non-button elements
 - The Touch effect monitors for changes to `SemanticProperties.Description` and updates accessibility traits automatically
-- Remember that setting `Description` on a parent excludes children from accessibility (see [Description behavior](#critical-behavior-description-automatically-excludes-children))
+- Remember that setting `Description` on a parent has platform-specific behavior: on iOS it excludes all children, on Android it excludes non-interactive children but interactive elements remain accessible (see [Description behavior](#critical-behavior-description-excludes-children---with-platform-differences))
 
 ---
 
@@ -631,9 +682,9 @@ Don't use `DisableInternalAccessibility="True"` when:
 
 2. **Provide alternate text for images and icons:** Always use `SemanticProperties.Description` for meaningful images.
 
-3. **Group related information:** Use `Accessibility.Mode="GroupChildren"` for card-like patterns with multiple labels representing a single piece of information.
+3. **Group related information:** Use `Accessibility.Mode="GroupChildren"` for card-like patterns with multiple labels representing a single piece of information. Note: On iOS all children are excluded, on Android interactive children remain accessible.
 
-4. **Exclude decorative elements:** Use `AutomationProperties.ExcludedWithChildren="true"` for purely decorative elements, or set a custom `SemanticProperties.Description` on the parent (which automatically excludes children).
+4. **Exclude decorative elements:** Use `AutomationProperties.ExcludedWithChildren="true"` for purely decorative elements, or set a custom `SemanticProperties.Description` on the parent (which has platform-specific child exclusion behavior).
 
 5. **Don't mix visual and semantic text:** If you set a custom `SemanticProperties.Description`, ensure it matches the visual content users can see.
 
@@ -643,16 +694,16 @@ Don't use `DisableInternalAccessibility="True"` when:
 
 8. **Localize accessibility descriptions:** When your app supports multiple languages, ensure all accessibility text is also localized.
 
-9. **Keep interactive elements separate:** Don't use `GroupChildren` on containers with buttons, switches, or other interactive controls.
+9. **Keep interactive elements separate on iOS:** Don't use `GroupChildren` or set `Description` on parents containing interactive controls if you need them accessible on iOS. On Android, interactive elements remain accessible even with parent descriptions.
 
 10. **Follow WCAG guidelines:** Ensure your app is perceivable, operable, understandable, and robust for all users. See [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/).
 
 11. **Choose the right approach:** 
-    - For custom descriptions: Use `SemanticProperties.Description` directly (remember it excludes children!)
+    - For custom descriptions: Use `SemanticProperties.Description` directly (remember platform differences in child exclusion!)
     - For automatic grouping: Use DIPS.Mobile.UI's `Accessibility.Mode="GroupChildren"` which automatically collects and combines text
     - For excluding decorative elements: Use `AutomationProperties.ExcludedWithChildren="true"`
 
-12. **Understand the Description behavior:** Always remember that `SemanticProperties.Description` automatically excludes children from accessibility navigation. Don't set it on parents with interactive children (buttons, text fields, etc.).
+12. **Understand the Description behavior:** Always remember that `SemanticProperties.Description` has platform-specific behavior regarding children. On iOS, all children are excluded. On Android, non-interactive children (Labels, Images) are excluded but interactive elements (Buttons, Entries, Switches) remain accessible. See [Description behavior](#critical-behavior-description-excludes-children---with-platform-differences) for details.
 
 13. **Always set Description with Touch.Command:** When using the `Touch` effect to make elements interactive, always set `SemanticProperties.Description` so screen readers announce the element as a "Button". See details in [Touch Effect Accessibility](#touch-effect-accessibility).
 
