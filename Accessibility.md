@@ -8,8 +8,11 @@ Making your app accessible ensures that all users, including those with disabili
 - [MAUI AutomationProperties](#maui-automationproperties)
   - [ExcludedWithChildren](#excludedwithchildren)
   - [IsInAccessibleTree](#isinaccessibletree)
-- [DIPS.Mobile.UI Accessibility Mode](#dipsmobileui-accessibility-mode)
-  - [GroupChildren Mode](#groupchildren-mode)
+- [DIPS.Mobile.UI Accessibility Helpers](#dipsmobileui-accessibility-helpers)
+  - [Accessibility.Mode - GroupChildren](#accessibilitymode---groupchildren)
+  - [Accessibility.Trait - Button and Selection States](#accessibilitytrait---button-and-selection-states)
+- [Touch Effect Accessibility](#touch-effect-accessibility)
+- [ListItem with Interactive Content](#listitem-with-interactive-content)
 - [Best Practices](#best-practices)
 - [Enabling Screen Readers](#enabling-screen-readers)
 
@@ -142,13 +145,13 @@ The `AutomationProperties.IsInAccessibleTree` property indicates whether the ele
 
 ---
 
-## DIPS.Mobile.UI Accessibility Mode
+## DIPS.Mobile.UI Accessibility Helpers
 
-DIPS.Mobile.UI provides an `Accessibility.Mode` attached property that simplifies a common accessibility scenario for screen readers. **This implementation uses MAUI's `SemanticProperties.Description` under the hood** to automatically group child elements - leveraging the native behavior where setting a description excludes children from the accessibility tree.
+DIPS.Mobile.UI provides helpful attached properties that simplify common accessibility scenarios for screen readers. These helpers make it easier to implement accessibility best practices without writing platform-specific code.
 
-### GroupChildren Mode
+### Accessibility.Mode - GroupChildren
 
-The `GroupChildren` mode automatically collects text from all child elements and sets a combined `SemanticProperties.Description` on the parent. This leverages the native behavior where setting a description automatically excludes children, effectively grouping all information into a single screen reader announcement.
+The `Accessibility.Mode` attached property with the `GroupChildren` value simplifies grouping related information for screen readers. **This implementation uses MAUI's `SemanticProperties.Description` under the hood** to automatically group child elements - leveraging the native behavior where setting a description excludes children from the accessibility tree.
 
 #### When to use:
 - Multiple child labels or text elements that form a single logical piece of information (e.g., address blocks, contact information, patient cards, product details)
@@ -200,6 +203,169 @@ Without this mode, screen readers would require **5 separate swipe gestures** to
 - If text in child labels changes after rendering, the accessibility description won't update
 - If you add/remove children dynamically, the description won't reflect those changes
 - The implementation relies on the native platform behavior where `SemanticProperties.Description` excludes children
+
+### Accessibility.Trait - Button and Selection States
+
+The `Accessibility.Trait` attached property allows you to set accessibility traits on any MAUI view, informing screen readers about the element's interactive nature and state. This is particularly useful for custom controls or when making non-standard elements interactive.
+
+#### Available Traits
+
+The `Trait` enum supports the `[Flags]` attribute, allowing multiple traits to be combined:
+
+- **`Trait.Button`**: Announces the element as a button, indicating it's tappable/interactive
+- **`Trait.Selected`**: Announces the element as selected (e.g., in a radio button group)
+- **`Trait.NotSelected`**: Announces the element as not selected
+
+#### Platform Implementation
+
+- **iOS**: Maps to native `UIAccessibilityTrait` flags
+  - `Trait.Button` → `UIAccessibilityTrait.Button`
+  - `Trait.Selected` → `UIAccessibilityTrait.Selected`
+  
+- **Android**: Uses a custom `AccessibilityDelegate` with `AccessibilityNodeInfo`
+  - `Trait.Button` → Sets `ClassName = "android.widget.Button"`
+  - `Trait.Selected` → Sets `Checked = true` and `Checkable = true`
+  - `Trait.NotSelected` → Sets `Checked = false` and `Checkable = true`
+
+#### When to Use
+
+Use `Accessibility.Trait` when:
+- Creating custom interactive controls that aren't standard buttons
+- Building selection UI (like radio button groups, toggle cards, or selectable items)
+- You need to explicitly mark an element as interactive for screen readers
+- You want to announce selection state changes to screen reader users
+
+#### Basic Button Example
+
+Making a custom view interactive and announcing it as a button:
+
+```xml
+<Grid dui:Touch.Command="{Binding SelectCommand}"
+      dui:Accessibility.Trait="Button"
+      SemanticProperties.Description="Select patient">
+    <Label Text="Patient Card" />
+</Grid>
+```
+
+**Result:** Screen readers announce: *"Select patient, Button"*
+
+**Note:** When using the `Touch` effect with `SemanticProperties.Description`, the Touch effect already adds the Button trait automatically. Use `Accessibility.Trait="Button"` when you need button behavior without using the Touch effect.
+
+#### Selection State Example
+
+Indicating selection state in a radio button group or selectable list:
+
+```xml
+<!-- Selected item -->
+<Grid dui:Touch.Command="{Binding SelectOptionACommand}"
+      dui:Accessibility.Trait="Button, Selected"
+      SemanticProperties.Description="Option A">
+    <Label Text="Option A" />
+    <Image Source="checkmark.png" IsVisible="True" />
+</Grid>
+
+<!-- Not selected item -->
+<Grid dui:Touch.Command="{Binding SelectOptionBCommand}"
+      dui:Accessibility.Trait="Button, NotSelected"
+      SemanticProperties.Description="Option B">
+    <Label Text="Option B" />
+    <Image Source="checkmark.png" IsVisible="False" />
+</Grid>
+```
+
+**Result:** 
+- VoiceOver: *"Option A, Selected, Button"* and *"Option B, Not Selected, Button"*
+- TalkBack: *"Option A, Checked, Button"* and *"Option B, Not checked, Button"*
+
+#### Dynamic Trait Binding
+
+Traits can be bound dynamically based on view model state:
+
+```xml
+<Grid dui:Touch.Command="{Binding ToggleSelectionCommand}">
+    <Grid.Triggers>
+        <DataTrigger TargetType="Grid" 
+                     Binding="{Binding IsSelected}" 
+                     Value="True">
+            <Setter Property="dui:Accessibility.Trait" Value="Button, Selected" />
+        </DataTrigger>
+        <DataTrigger TargetType="Grid" 
+                     Binding="{Binding IsSelected}" 
+                     Value="False">
+            <Setter Property="dui:Accessibility.Trait" Value="Button, NotSelected" />
+        </DataTrigger>
+    </Grid.Triggers>
+    
+    <Label Text="{Binding OptionName}" />
+</Grid>
+```
+
+Or in C#:
+
+```csharp
+// Set single trait
+Accessibility.SetTrait(myView, Trait.Button);
+
+// Combine multiple traits
+Accessibility.SetTrait(myView, Trait.Button | Trait.Selected);
+
+// Update based on state
+if (isSelected)
+    Accessibility.SetTrait(myView, Trait.Button | Trait.Selected);
+else
+    Accessibility.SetTrait(myView, Trait.Button | Trait.NotSelected);
+```
+
+#### Combining with Other Accessibility Properties
+
+`Accessibility.Trait` works seamlessly with other accessibility properties:
+
+```xml
+<Grid dui:Touch.Command="{Binding SelectCommand}"
+      dui:Accessibility.Trait="Button, Selected"
+      SemanticProperties.Description="Dark mode theme"
+      SemanticProperties.Hint="Double tap to select this theme">
+    <Label Text="Dark Mode" />
+    <Image Source="checkmark.png" />
+</Grid>
+```
+
+**Result:** Screen readers provide full context: description, trait, and hint together.
+
+#### Best Practices
+
+1. **Always combine Button with Selection traits:** When indicating selection state, include `Trait.Button` so users know the element is interactive:
+   ```xml
+   dui:Accessibility.Trait="Button, Selected"
+   ```
+
+2. **Toggle between Selected and NotSelected:** Don't use both at once - they're mutually exclusive states:
+   ```xml
+   <!-- ✅ Good: One or the other -->
+   dui:Accessibility.Trait="Button, Selected"
+   dui:Accessibility.Trait="Button, NotSelected"
+   
+   <!-- ❌ Bad: Both together -->
+   dui:Accessibility.Trait="Button, Selected, NotSelected"
+   ```
+
+3. **Always provide Description with Trait:** Traits describe *what* an element is, but `SemanticProperties.Description` describes *what it does* or *what it represents*:
+   ```xml
+   <Grid dui:Accessibility.Trait="Button, Selected"
+         SemanticProperties.Description="Large font size">
+   ```
+
+4. **Use NotSelected explicitly:** Even though "not selected" is the default, explicitly setting `NotSelected` helps screen readers announce the state clearly to users.
+
+5. **Test with actual screen readers:** Trait announcements vary slightly between VoiceOver and TalkBack - always test on both platforms.
+
+#### Technical Implementation
+
+The `Accessibility.Trait` property is implemented using the MAUI `PlatformEffect` pattern:
+- Creates a platform effect that applies native accessibility traits
+- Automatically updates when the trait value changes
+- Works with any MAUI `View` element
+- Properly handles multiple traits through the `[Flags]` enum
 
 ---
 
@@ -466,6 +632,8 @@ Don't use `DisableInternalAccessibility="True"` when:
 13. **Always set Description with Touch.Command:** When using the `Touch` effect to make elements interactive, always set `SemanticProperties.Description` so screen readers announce the element as a "Button". See details in [Touch Effect Accessibility](#touch-effect-accessibility).
 
 14. **Use DisableInternalAccessibility for ListItems with interactive content:** When a ListItem contains a single interactive control (Switch, Button, Entry, etc.), use `DisableInternalAccessibility="True"` to skip the title/subtitle and focus directly on the control. Always set `SemanticProperties.Description` on the interactive element with the full context. See details in [ListItem with Interactive Content](#listitem-with-interactive-content).
+
+15. **Use Accessibility.Trait for custom interactive controls and selection states:** When building custom controls or selection UI, use `Accessibility.Trait` to announce button behavior and selection states to screen readers. Always combine with `SemanticProperties.Description` for complete context. See details in [Accessibility.Trait](#accessibilitytrait---button-and-selection-states).
 
 ---
 
