@@ -1,5 +1,3 @@
-# Accessibility
-
 Making your app accessible ensures that all users, including those with disabilities, can effectively use your application. Accessibility features work with platform screen readers like **VoiceOver** (iOS) and **TalkBack** (Android).
 
 ## Table of Contents
@@ -202,43 +200,6 @@ Without this mode, screen readers would require **5 separate swipe gestures** to
 - If text in child labels changes after rendering, the accessibility description won't update
 - If you add/remove children dynamically, the description won't reflect those changes
 - The implementation relies on the native platform behavior where `SemanticProperties.Description` excludes children
-
----
-
-## Best Practices
-
-
-
-## Best Practices
-
-1. **Make your UI self-describing:** Test that all elements are screen reader accessible. Add descriptive text and hints when necessary.
-
-2. **Provide alternate text for images and icons:** Always use `SemanticProperties.Description` for meaningful images.
-
-3. **Group related information:** Use `Accessibility.Mode="GroupChildren"` for card-like patterns with multiple labels representing a single piece of information.
-
-4. **Exclude decorative elements:** Use `AutomationProperties.ExcludedWithChildren="true"` for purely decorative elements, or set a custom `SemanticProperties.Description` on the parent (which automatically excludes children).
-
-5. **Don't mix visual and semantic text:** If you set a custom `SemanticProperties.Description`, ensure it matches the visual content users can see.
-
-6. **Test with actual screen readers:** Enable VoiceOver (iOS) or TalkBack (Android) and navigate through your app to ensure a smooth experience.
-
-7. **Support large fonts and high contrast:** Use dynamic layouts that can accommodate larger text sizes.
-
-8. **Localize accessibility descriptions:** When your app supports multiple languages, ensure all accessibility text is also localized.
-
-9. **Keep interactive elements separate:** Don't use `GroupChildren` on containers with buttons, switches, or other interactive controls.
-
-10. **Follow WCAG guidelines:** Ensure your app is perceivable, operable, understandable, and robust for all users. See [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/).
-
-11. **Choose the right approach:** 
-    - For custom descriptions: Use `SemanticProperties.Description` directly (remembers it excludes children!)
-    - For automatic grouping: Use DIPS.Mobile.UI's `Accessibility.Mode="GroupChildren"` which automatically collects and combines text
-    - For excluding decorative elements: Use `AutomationProperties.ExcludedWithChildren="true"`
-
-12. **Understand the Description behavior:** Always remember that `SemanticProperties.Description` automatically excludes children from accessibility navigation. Don't set it on parents with interactive children (buttons, text fields, etc.).
-
-13. **Always set Description with Touch.Command:** When using the `Touch` effect to make elements interactive, always set `SemanticProperties.Description` so screen readers announce the element as a "Button". See details in [Touch Effect Accessibility](#touch-effect-accessibility) below.
 
 ---
 
@@ -470,6 +431,41 @@ Don't use `DisableInternalAccessibility="True"` when:
     </HorizontalStackLayout>
 </dui:ListItem>
 ```
+
+---
+
+## Best Practices
+
+1. **Make your UI self-describing:** Test that all elements are screen reader accessible. Add descriptive text and hints when necessary.
+
+2. **Provide alternate text for images and icons:** Always use `SemanticProperties.Description` for meaningful images.
+
+3. **Group related information:** Use `Accessibility.Mode="GroupChildren"` for card-like patterns with multiple labels representing a single piece of information.
+
+4. **Exclude decorative elements:** Use `AutomationProperties.ExcludedWithChildren="true"` for purely decorative elements, or set a custom `SemanticProperties.Description` on the parent (which automatically excludes children).
+
+5. **Don't mix visual and semantic text:** If you set a custom `SemanticProperties.Description`, ensure it matches the visual content users can see.
+
+6. **Test with actual screen readers:** Enable VoiceOver (iOS) or TalkBack (Android) and navigate through your app to ensure a smooth experience.
+
+7. **Support large fonts and high contrast:** Use dynamic layouts that can accommodate larger text sizes.
+
+8. **Localize accessibility descriptions:** When your app supports multiple languages, ensure all accessibility text is also localized.
+
+9. **Keep interactive elements separate:** Don't use `GroupChildren` on containers with buttons, switches, or other interactive controls.
+
+10. **Follow WCAG guidelines:** Ensure your app is perceivable, operable, understandable, and robust for all users. See [Web Content Accessibility Guidelines (WCAG)](https://www.w3.org/WAI/standards-guidelines/wcag/).
+
+11. **Choose the right approach:** 
+    - For custom descriptions: Use `SemanticProperties.Description` directly (remember it excludes children!)
+    - For automatic grouping: Use DIPS.Mobile.UI's `Accessibility.Mode="GroupChildren"` which automatically collects and combines text
+    - For excluding decorative elements: Use `AutomationProperties.ExcludedWithChildren="true"`
+
+12. **Understand the Description behavior:** Always remember that `SemanticProperties.Description` automatically excludes children from accessibility navigation. Don't set it on parents with interactive children (buttons, text fields, etc.).
+
+13. **Always set Description with Touch.Command:** When using the `Touch` effect to make elements interactive, always set `SemanticProperties.Description` so screen readers announce the element as a "Button". See details in [Touch Effect Accessibility](#touch-effect-accessibility).
+
+14. **Use DisableInternalAccessibility for ListItems with interactive content:** When a ListItem contains a single interactive control (Switch, Button, Entry, etc.), use `DisableInternalAccessibility="True"` to skip the title/subtitle and focus directly on the control. Always set `SemanticProperties.Description` on the interactive element with the full context. See details in [ListItem with Interactive Content](#listitem-with-interactive-content).
 
 ---
 
