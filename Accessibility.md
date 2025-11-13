@@ -331,6 +331,148 @@ This approach is convenient when you have dynamic content or don't want to manua
 
 ---
 
+## ListItem with Interactive Content
+
+When a `ListItem` contains interactive controls (like `Switch`, `Button`, `Entry`, or other tappable elements), screen readers on iOS (VoiceOver) and Android (TalkBack) will focus on the ListItem's title and subtitle first before reaching the interactive element. This creates unnecessary navigation steps and a poor accessibility experience for users with screen readers.
+
+### The Problem
+
+Consider this example with a switch:
+
+```xml
+<dui:ListItem Title="Enable notifications"
+              Subtitle="Receive alerts when new messages arrive">
+    <dui:Switch IsToggled="{Binding NotificationsEnabled}" />
+</dui:ListItem>
+```
+
+**Screen reader behavior:**
+1. **First focus:** "Enable notifications"
+2. **Second focus:** "Receive alerts when new messages arrive"  
+3. **Third focus:** "Switch" (the actual interactive element)
+
+Screen reader users must perform 3 separate swipe gestures to reach the switch, hearing redundant information along the way.
+
+### The Solution: DisableInternalAccessibility
+
+The `DisableInternalAccessibility` property excludes the ListItem's internal elements (title, subtitle, and icon) from the accessibility tree, allowing screen readers to focus directly on the interactive control.
+
+```xml
+<dui:ListItem Title="Enable notifications"
+              Subtitle="Receive alerts when new messages arrive"
+              DisableInternalAccessibility="True">
+    <dui:Switch IsToggled="{Binding NotificationsEnabled}"
+                SemanticProperties.Description="Enable notifications. Receive alerts when new messages arrive" />
+</dui:ListItem>
+```
+
+**Screen reader behavior:**
+1. **Only focus:** "Enable notifications. Receive alerts when new messages arrive, Switch"
+
+Now screen reader users reach the interactive control in just 1 swipe gesture with full context!
+
+### How It Works
+
+When `DisableInternalAccessibility="True"`:
+- The title and subtitle container is excluded from the accessibility tree using `AutomationProperties.ExcludedWithChildren="true"`
+- The icon (if present) is also excluded from the accessibility tree
+- Screen readers skip directly to any interactive content inside the ListItem
+- Works consistently on both iOS (VoiceOver) and Android (TalkBack)
+
+### Best Practices
+
+#### ✅ Always Set SemanticProperties.Description
+
+When using `DisableInternalAccessibility="True"`, **always** set `SemanticProperties.Description` on the interactive element with descriptive text that includes the context from the title/subtitle. This ensures screen reader users get the complete information.
+
+```xml
+<!-- ✅ Good: Full context provided -->
+<dui:ListItem Title="Dark mode"
+              Subtitle="Use dark theme throughout the app"
+              DisableInternalAccessibility="True">
+    <dui:Switch SemanticProperties.Description="Dark mode. Use dark theme throughout the app"
+                IsToggled="{Binding DarkModeEnabled}" />
+</dui:ListItem>
+
+<!-- ❌ Bad: Missing context -->
+<dui:ListItem Title="Dark mode"
+              Subtitle="Use dark theme throughout the app"
+              DisableInternalAccessibility="True">
+    <dui:Switch IsToggled="{Binding DarkModeEnabled}" />
+    <!-- Screen reader will just say "Switch" without any context! -->
+</dui:ListItem>
+```
+
+#### When to Use DisableInternalAccessibility
+
+Use `DisableInternalAccessibility="True"` when:
+- The ListItem contains a **single** interactive control (Switch, Button, Entry, etc.)
+- The title and subtitle are purely descriptive labels for that control
+- You want to reduce navigation steps for screen reader users
+- The interactive element can meaningfully incorporate the title/subtitle context in its description
+
+#### When NOT to Use DisableInternalAccessibility
+
+Don't use `DisableInternalAccessibility="True"` when:
+- The ListItem contains **multiple** interactive elements (users need to navigate between them)
+- The title/subtitle contain information separate from the interactive control's purpose
+- The ListItem is purely informational without interactive content
+- You're using the ListItem's built-in tap functionality (via `Command` property)
+
+### Examples
+
+#### Example 1: Switch Control
+
+```xml
+<dui:ListItem Title="Show archived items"
+              Subtitle="Include archived items in the list"
+              DisableInternalAccessibility="True">
+    <dui:Switch SemanticProperties.Description="Show archived items. Include archived items in the list"
+                IsToggled="{Binding ShowArchivedItems}" />
+</dui:ListItem>
+```
+
+#### Example 2: Button
+
+```xml
+<dui:ListItem Title="Export data"
+              Subtitle="Download your data as a CSV file"
+              DisableInternalAccessibility="True">
+    <dui:Button Text="Export"
+                Command="{Binding ExportCommand}"
+                SemanticProperties.Description="Export data. Download your data as a CSV file" />
+</dui:ListItem>
+```
+
+#### Example 3: Entry Field
+
+```xml
+<dui:ListItem Title="Email address"
+              Subtitle="Your contact email"
+              DisableInternalAccessibility="True">
+    <dui:Entry Placeholder="email@example.com"
+               Text="{Binding Email}"
+               SemanticProperties.Description="Email address. Your contact email"
+               Keyboard="Email" />
+</dui:ListItem>
+```
+
+#### Example 4: Multiple Interactive Elements (DON'T use DisableInternalAccessibility)
+
+```xml
+<!-- ❌ Bad: Don't disable internal accessibility with multiple interactive elements -->
+<dui:ListItem Title="Notification settings"
+              Subtitle="Configure your notification preferences">
+    <!-- Users need to access both buttons independently -->
+    <HorizontalStackLayout Spacing="8">
+        <dui:Button Text="Email" Command="{Binding ConfigureEmailCommand}" />
+        <dui:Button Text="Push" Command="{Binding ConfigurePushCommand}" />
+    </HorizontalStackLayout>
+</dui:ListItem>
+```
+
+---
+
 ## Enabling Screen Readers
 
 ### iOS - VoiceOver

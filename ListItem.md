@@ -125,3 +125,21 @@ This is an example where the InLineContent will be displayed when both IsBusy an
 
 #### Properties
 Inspect the [LoadableListItem Properties Class](https://github.com/DIPSAS/DIPS.Mobile.UI/blob/36e9e0455a47492bd440a5b6c8672188b76be481/src/library/DIPS.Mobile.UI/Components/ListItems/Extensions/LoadableListItem.Properties.cs#L13) to further customise and use it.
+
+## Accessibility with Interactive Content
+
+When a `ListItem` contains interactive controls (like `Switch`, `Button`, or `Entry`), screen readers may focus on the ListItem's title and subtitle before reaching the interactive element. This creates unnecessary navigation steps for users with screen readers.
+
+To improve accessibility in these scenarios, use the `DisableInternalAccessibility` property:
+
+```xml
+<dui:ListItem Title="Enable notifications"
+              Subtitle="Receive alerts when new messages arrive"
+              DisableInternalAccessibility="True">
+    <dui:Switch SemanticProperties.Description="Enable notifications. Receive alerts when new messages arrive" />
+</dui:ListItem>
+```
+
+**Important:** When using `DisableInternalAccessibility="True"`, always set `SemanticProperties.Description` on the interactive element with descriptive text that includes the context from the title/subtitle. This ensures screen reader users get the full information when they reach the control.
+
+For more details and best practices, see the [ListItem with Interactive Content](Accessibility#listitem-with-interactive-content) section in the Accessibility documentation.
