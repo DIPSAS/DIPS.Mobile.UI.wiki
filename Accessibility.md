@@ -230,48 +230,57 @@ The `Trait` enum supports the `[Flags]` attribute, allowing multiple traits to b
 #### When to Use
 
 Use `Accessibility.Trait` when:
-- Creating custom interactive controls that aren't standard buttons
+- Creating custom interactive controls that aren't using the `Touch` effect
 - Building selection UI (like radio button groups, toggle cards, or selectable items)
-- You need to explicitly mark an element as interactive for screen readers
+- You need to explicitly mark an element as interactive without using `Touch.Command`
 - You want to announce selection state changes to screen reader users
+
+**Note:** When using `dui:Touch.Command` with `SemanticProperties.Description`, the Touch effect already adds the Button trait automatically. Use `Accessibility.Trait="Button"` only when you're not using the Touch effect.
 
 #### Basic Button Example
 
-Making a custom view interactive and announcing it as a button:
+Making a custom view interactive without using the Touch effect:
 
 ```xml
-<Grid dui:Touch.Command="{Binding SelectCommand}"
+<!-- Without Touch effect - need to add Button trait manually -->
+<Grid Gesture.TapGesture="{Binding SelectCommand}"
       dui:Accessibility.Trait="Button"
+      SemanticProperties.Description="Select patient">
+    <Label Text="Patient Card" />
+</Grid>
+
+<!-- With Touch effect - Button trait is automatic, don't need to set it -->
+<Grid dui:Touch.Command="{Binding SelectCommand}"
       SemanticProperties.Description="Select patient">
     <Label Text="Patient Card" />
 </Grid>
 ```
 
-**Result:** Screen readers announce: *"Select patient, Button"*
-
-**Note:** When using the `Touch` effect with `SemanticProperties.Description`, the Touch effect already adds the Button trait automatically. Use `Accessibility.Trait="Button"` when you need button behavior without using the Touch effect.
+**Result:** Both announce as *"Select patient, Button"* to screen readers.
 
 #### Selection State Example
 
 Indicating selection state in a radio button group or selectable list:
 
 ```xml
-<!-- Selected item -->
+<!-- Selected item - using Touch effect -->
 <Grid dui:Touch.Command="{Binding SelectOptionACommand}"
-      dui:Accessibility.Trait="Button, Selected"
+      dui:Accessibility.Trait="Selected"
       SemanticProperties.Description="Option A">
     <Label Text="Option A" />
     <Image Source="checkmark.png" IsVisible="True" />
 </Grid>
 
-<!-- Not selected item -->
+<!-- Not selected item - using Touch effect -->
 <Grid dui:Touch.Command="{Binding SelectOptionBCommand}"
-      dui:Accessibility.Trait="Button, NotSelected"
+      dui:Accessibility.Trait="NotSelected"
       SemanticProperties.Description="Option B">
     <Label Text="Option B" />
     <Image Source="checkmark.png" IsVisible="False" />
 </Grid>
 ```
+
+**Note:** Since we're using `dui:Touch.Command` with `SemanticProperties.Description`, the Button trait is automatically added by the Touch effect. We only need to set the selection state (`Selected` or `NotSelected`).
 
 **Result:** 
 - VoiceOver: *"Option A, Selected, Button"* and *"Option B, Not Selected, Button"*
@@ -282,17 +291,19 @@ Indicating selection state in a radio button group or selectable list:
 Traits can be bound dynamically based on view model state:
 
 ```xml
-<Grid dui:Touch.Command="{Binding ToggleSelectionCommand}">
+<!-- Using Touch effect - Button trait is automatic -->
+<Grid dui:Touch.Command="{Binding ToggleSelectionCommand}"
+      SemanticProperties.Description="{Binding OptionName}">
     <Grid.Triggers>
         <DataTrigger TargetType="Grid" 
                      Binding="{Binding IsSelected}" 
                      Value="True">
-            <Setter Property="dui:Accessibility.Trait" Value="Button, Selected" />
+            <Setter Property="dui:Accessibility.Trait" Value="Selected" />
         </DataTrigger>
         <DataTrigger TargetType="Grid" 
                      Binding="{Binding IsSelected}" 
                      Value="False">
-            <Setter Property="dui:Accessibility.Trait" Value="Button, NotSelected" />
+            <Setter Property="dui:Accessibility.Trait" Value="NotSelected" />
         </DataTrigger>
     </Grid.Triggers>
     
@@ -303,17 +314,18 @@ Traits can be bound dynamically based on view model state:
 Or in C#:
 
 ```csharp
-// Set single trait
+// Without Touch effect - need to add Button trait
 Accessibility.SetTrait(myView, Trait.Button);
 
-// Combine multiple traits
+// Combine multiple traits (without Touch effect)
 Accessibility.SetTrait(myView, Trait.Button | Trait.Selected);
 
-// Update based on state
+// With Touch effect - only set selection state
+// (Button trait is already added by Touch effect)
 if (isSelected)
-    Accessibility.SetTrait(myView, Trait.Button | Trait.Selected);
+    Accessibility.SetTrait(myView, Trait.Selected);
 else
-    Accessibility.SetTrait(myView, Trait.Button | Trait.NotSelected);
+    Accessibility.SetTrait(myView, Trait.NotSelected);
 ```
 
 #### Combining with Other Accessibility Properties
@@ -321,8 +333,9 @@ else
 `Accessibility.Trait` works seamlessly with other accessibility properties:
 
 ```xml
+<!-- Using Touch effect - Button trait is automatic, only set selection state -->
 <Grid dui:Touch.Command="{Binding SelectCommand}"
-      dui:Accessibility.Trait="Button, Selected"
+      dui:Accessibility.Trait="Selected"
       SemanticProperties.Description="Dark mode theme"
       SemanticProperties.Hint="Double tap to select this theme">
     <Label Text="Dark Mode" />
@@ -334,24 +347,36 @@ else
 
 #### Best Practices
 
-1. **Always combine Button with Selection traits:** When indicating selection state, include `Trait.Button` so users know the element is interactive:
+1. **Don't add Button trait when using Touch effect:** The `dui:Touch.Command` with `SemanticProperties.Description` already adds Button trait automatically. Only add Button trait manually when not using Touch:
    ```xml
-   dui:Accessibility.Trait="Button, Selected"
+   <!-- ✅ Good: Using Touch effect, only set selection state -->
+   <Grid dui:Touch.Command="{Binding Command}"
+         dui:Accessibility.Trait="Selected"
+         SemanticProperties.Description="Option A" />
+   
+   <!-- ✅ Good: Not using Touch, add Button trait manually -->
+   <Grid dui:Accessibility.Trait="Button, Selected"
+         SemanticProperties.Description="Option A" />
+   
+   <!-- ❌ Redundant: Button trait added twice -->
+   <Grid dui:Touch.Command="{Binding Command}"
+         dui:Accessibility.Trait="Button, Selected"
+         SemanticProperties.Description="Option A" />
    ```
 
 2. **Toggle between Selected and NotSelected:** Don't use both at once - they're mutually exclusive states:
    ```xml
    <!-- ✅ Good: One or the other -->
-   dui:Accessibility.Trait="Button, Selected"
-   dui:Accessibility.Trait="Button, NotSelected"
+   dui:Accessibility.Trait="Selected"
+   dui:Accessibility.Trait="NotSelected"
    
    <!-- ❌ Bad: Both together -->
-   dui:Accessibility.Trait="Button, Selected, NotSelected"
+   dui:Accessibility.Trait="Selected, NotSelected"
    ```
 
 3. **Always provide Description with Trait:** Traits describe *what* an element is, but `SemanticProperties.Description` describes *what it does* or *what it represents*:
    ```xml
-   <Grid dui:Accessibility.Trait="Button, Selected"
+   <Grid dui:Accessibility.Trait="Selected"
          SemanticProperties.Description="Large font size">
    ```
 
