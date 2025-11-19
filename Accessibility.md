@@ -458,6 +458,8 @@ When you set `SemanticProperties.Description` on an element with `Touch.Command`
 
 This ensures screen readers (VoiceOver/TalkBack) announce the element as a "Button", providing clear feedback about its interactive nature.
 
+Note: If you do not want this behavior, it can be disabled by setting the `dui:Touch.IsButtonTraitEnabled` property to false.
+
 ### Example without accessibility (❌ Bad):
 
 ```xml
