@@ -1,4 +1,4 @@
-<!-- This file is auto-generated. Do not edit manually. -->
+<!-- This file is auto-generated from the wiki/ folder structure. Do not edit manually. -->
 
 **[Home](Home)**
 
@@ -48,3 +48,70 @@
 - [Tag](Tag)
 - [TextFields](TextFields)
 - [Touch](Touch)
+
+**Components**
+
+- [Buttons](Buttons)
+- [Checkboxes](Checkboxes)
+- [Chip](Chip)
+- [CollectionView](CollectionView)
+- [Content control](Content-control)
+- [Context Menus](Context-Menus)
+- [Counters](Counters)
+- [Divider](Divider)
+- [Labels](Labels)
+- [ListItem](ListItem)
+- [Pickers](Pickers)
+- [SaveView](SaveView)
+- [SortControl](SortControl)
+- [Tag](Tag)
+- [TextFields](TextFields)
+
+**Feedback**
+
+
+**&**
+
+
+**State**
+
+
+**Guides**
+
+- [Displaying code inside a mobile app](Displaying-code-inside-a-mobile-app)
+- [Performance](Performance)
+- [Providing help in your app](Providing-help-in-your-app)
+
+**Interaction**
+
+
+**&**
+
+
+**Accessibility**
+
+
+**Layout**
+
+
+**&**
+
+
+**Navigation**
+
+
+**Media**
+
+- [AmplitudeView](AmplitudeView)
+- [Camera](Camera)
+- [ImageCapture](ImageCapture)
+- [Images](Images)
+
+**Styling**
+
+
+**&**
+
+
+**Resources**
+
