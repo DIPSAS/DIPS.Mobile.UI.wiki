@@ -1,53 +1,7 @@
 <!-- This file is auto-generated from the wiki/ folder structure. Do not edit manually. -->
 
 **[Home](Home)**
-
-- [Accessibility](Accessibility)
-- [Alerting](Alerting)
-- [AmplitudeView](AmplitudeView)
-- [Animations](Animations)
-- [AutoScrollingTextView](AutoScrollingTextView)
-- [Bottom sheet](Bottom-sheet)
-- [Buttons](Buttons)
-- [Camera](Camera)
-- [Checkboxes](Checkboxes)
-- [Chip](Chip)
-- [CollectionView](CollectionView)
-- [Colors](Colors)
-- [Content control](Content-control)
-- [Context Menus](Context-Menus)
-- [Converters](Converters)
-- [CornerRadius](CornerRadius)
-- [Counters](Counters)
-- [DelayedView](DelayedView)
-- [Dialogs](Dialogs)
-- [Displaying code inside a mobile app](Displaying-code-inside-a-mobile-app)
-- [Divider](Divider)
 - [Getting Started](Getting-Started)
-- [HideSoftInputOnTapped](HideSoftInputOnTapped)
-- [Icons](Icons)
-- [ImageCapture](ImageCapture)
-- [Images](Images)
-- [Labels](Labels)
-- [ListItem](ListItem)
-- [Loading](Loading)
-- [Pages](Pages)
-- [Performance](Performance)
-- [Pickers](Pickers)
-- [Providing help in your app](Providing-help-in-your-app)
-- [SaveView](SaveView)
-- [Searching](Searching)
-- [Sizes](Sizes)
-- [SlidableContentLayout](SlidableContentLayout)
-- [SortControl](SortControl)
-- [Splash screen](Splash-screen)
-- [StateView](StateView)
-- [StatusBar](StatusBar)
-- [Tab Badge](Tab-Badge)
-- [TabView](TabView)
-- [Tag](Tag)
-- [TextFields](TextFields)
-- [Touch](Touch)
 
 **Components**
 
@@ -67,14 +21,13 @@
 - [Tag](Tag)
 - [TextFields](TextFields)
 
-**Feedback**
+**Feedback & State**
 
-
-**&**
-
-
-**State**
-
+- [Alerting](Alerting)
+- [DelayedView](DelayedView)
+- [Dialogs](Dialogs)
+- [Loading](Loading)
+- [StateView](StateView)
 
 **Guides**
 
@@ -82,23 +35,21 @@
 - [Performance](Performance)
 - [Providing help in your app](Providing-help-in-your-app)
 
-**Interaction**
+**Interaction & Accessibility**
 
+- [Accessibility](Accessibility)
+- [AutoScrollingTextView](AutoScrollingTextView)
+- [HideSoftInputOnTapped](HideSoftInputOnTapped)
+- [Touch](Touch)
 
-**&**
+**Layout & Navigation**
 
-
-**Accessibility**
-
-
-**Layout**
-
-
-**&**
-
-
-**Navigation**
-
+- [Bottom sheet](Bottom-sheet)
+- [Pages](Pages)
+- [Searching](Searching)
+- [SlidableContentLayout](SlidableContentLayout)
+- [Tab Badge](Tab-Badge)
+- [TabView](TabView)
 
 **Media**
 
@@ -107,11 +58,13 @@
 - [ImageCapture](ImageCapture)
 - [Images](Images)
 
-**Styling**
+**Styling & Resources**
 
-
-**&**
-
-
-**Resources**
-
+- [Animations](Animations)
+- [Colors](Colors)
+- [Converters](Converters)
+- [CornerRadius](CornerRadius)
+- [Icons](Icons)
+- [Sizes](Sizes)
+- [Splash screen](Splash-screen)
+- [StatusBar](StatusBar)
