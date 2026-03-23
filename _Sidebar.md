@@ -20,6 +20,7 @@
 - [SortControl](SortControl)
 - [Tag](Tag)
 - [TextFields](TextFields)
+- [Toolbar](Toolbar)
 
 **Feedback & State**
 
