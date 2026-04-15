@@ -33,6 +33,7 @@
 **Guides**
 
 - [Displaying code inside a mobile app](Displaying-code-inside-a-mobile-app)
+- [Memory Leaks](Memory-Leaks)
 - [Performance](Performance)
 - [Providing help in your app](Providing-help-in-your-app)
 
